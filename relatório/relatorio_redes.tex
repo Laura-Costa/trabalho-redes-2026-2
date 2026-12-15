@@ -1,0 +1,128 @@
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazil]{babel}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{hyperref}
+
+\begin{document}
+	
+	\begin{titlepage}
+		\centering
+		{\Large\bfseries Universidade Federal do Rio de Janeiro\par}
+		\vspace{0.35cm}
+		{\Large Instituto de Computação\par}
+		\vspace{0.35cm}
+		{\large Redes de Computadores -- 2026/2\par}
+		
+		\vfill
+		
+		{\LARGE\bfseries Trabalho Prático de Redes de Computadores\par}
+		
+		\vspace{1cm}
+		
+		{\Large Helena Serrano Cardoso da Costa\par}
+		\vspace{0.25cm}
+		{\Large Laura Serrano Cardoso da Costa\par}
+		
+		\vfill
+		
+		GitHub: \url{https://github.com/Laura-Costa/trabalho-redes-2026-2.git}
+		
+		\vspace{1cm}
+		Dezembro de 2026
+	\end{titlepage}
+	
+	\section*{Parte 1 -- Configuração do ambiente}
+	
+	O sistema operacional utilizado foi o Ubuntu 24.04.3 LTS.
+	
+	As principais ferramentas utilizadas foram:
+	
+	\begin{itemize}
+		\item Mininet: criação da rede virtual;
+		\item Open vSwitch: criação dos switches virtuais;
+		\item iperf3: geração de tráfego na rede;
+		\item Python: análise dos dados e geração dos gráficos.
+	\end{itemize}
+	
+	Foram carregados os módulos sch\_netem e sch\_red
+	do Linux para permitir a configuração de atrasos,
+	perdas de pacotes e gerenciamento de filas.
+	
+	Também foi desabilitado o salvamento de métricas TCP
+	para evitar o reaproveitamento de informações de
+	conexões anteriores.
+	
+	\newpage
+	
+	\section*{Parte 2 -- Bufferbloat e o dente de serra do Reno}
+	
+	\subsection*{Experimento com buffer de 100 pacotes}
+	
+	\begin{center}
+		\includegraphics[width=\textwidth]
+		{../ig_starter/dados/p2/q100/p2-q100.png}
+	\end{center}
+	
+	No experimento com buffer de 100 pacotes, observou-se
+	o comportamento de dente de serra da janela de
+	congestionamento do TCP Reno.
+	
+	À medida que a janela aumenta, a fila tende a crescer,
+	aumentando também o RTT.
+	
+	Foram coletadas 2006 amostras de RTT, obtendo-se:
+	
+	\begin{itemize}
+		\item RTT médio: 591,9 ms;
+		\item Desvio padrão: 127,6 ms.
+	\end{itemize}
+	
+	Apesar do RTT de propagação ser de apenas 20 ms,
+	o RTT medido foi muito maior, principalmente devido
+	ao tempo de espera na fila.
+	
+	\subsection*{Experimento com buffer de 20 pacotes}
+	
+	\begin{center}
+		\includegraphics[width=\textwidth]
+		{../ig_starter/dados/p2/q20/p2-q20.png}
+	\end{center}
+	
+	No experimento com buffer de 20 pacotes, também
+	foi observado o comportamento de dente de serra
+	da janela de congestionamento do TCP Reno.
+	
+	Após o pico inicial, a janela de congestionamento
+	oscila predominantemente entre 11 e 22 pacotes,
+	enquanto a ocupação da fila varia aproximadamente
+	entre 7 e 20 pacotes.
+	
+	Os ciclos do dente de serra são mais curtos do que
+	no experimento com buffer de 100 pacotes, pois o
+	RTT é menor e a janela precisa crescer menos até
+	ocorrer uma perda.
+	
+	Foram coletadas 1982 amostras de RTT, obtendo-se:
+	
+	\begin{itemize}
+		\item RTT médio: 132,8 ms;
+		\item Desvio padrão: 27,6 ms.
+	\end{itemize}
+	
+	Em comparação com o experimento anterior, o RTT
+	médio apresentou uma redução de aproximadamente
+	77,6\%, devido principalmente à diminuição do
+	tempo de espera na fila.
+	
+	\subsection*{Perguntas da Parte 2}
+	
+	\subsubsection*{Questão 2.1}
+	
+	% Escreva a resposta aqui.
+	
+\end{document}

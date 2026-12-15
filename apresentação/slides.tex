@@ -1,0 +1,455 @@
+\documentclass[aspectratio=169]{beamer}
+\usepackage{tikz}
+\usetheme{Madrid}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}{\hfill\insertframenumber/\inserttotalframenumber\hspace{0.3cm}\vspace{0.2cm}}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazil]{babel}
+\usepackage{graphicx,amsmath}
+\usepackage[sfdefault]{carlito}
+\usefonttheme[onlymath]{serif}
+\usefonttheme{professionalfonts}
+\definecolor{corPico}{RGB}{190,30,115}
+\definecolor{corVale}{RGB}{0,145,190}
+\begin{document}
+	
+	% ==================================================
+	% CAPA
+	% ==================================================
+	\begin{frame}[plain]
+		\centering
+		{\large\bfseries Universidade Federal do Rio de Janeiro\par}
+		\vspace{0.15cm}
+		{\large Instituto de Computação\par}
+		\vspace{0.15cm}
+		{\large Redes de Computadores -- 2026/2\par}
+		\vfill
+		{\LARGE\bfseries Trabalho de Redes de Computadores\par}
+		\vspace{0.3cm}
+		\vspace{0.5cm}
+		{\large Helena Serrano Cardoso da Costa\par}
+		\vspace{0.15cm}
+		{\large Laura Serrano Cardoso da Costa\par}
+		\vfill
+		Dezembro de 2026
+	\end{frame}
+	
+	% ==================================================
+	% PARTE 2
+	% ==================================================
+	\begin{frame}{Parte 2 -- Bufferbloat e o dente de serra do Reno}
+		\textbf{Objetivo:} observar como o tamanho do buffer afeta o atraso da rede.
+		\vspace{0.4cm}
+		\textbf{Ambiente experimental:}
+		\begin{itemize}
+			\item Ubuntu 24.04.3 LTS.
+			\item Mininet.
+		\end{itemize}
+		\textbf{Configuração do experimento:}
+		\begin{itemize}
+			\item TCP Reno.
+			\item Capacidade do gargalo: 1,5 Mb/s.
+			\item RTT de propagação: 20 ms.
+			\item Buffers: 100 e 20 pacotes.
+			\item Duração de cada experimento: 200 segundos.
+		\end{itemize}
+	\end{frame}
+	
+	% ==================================================
+	% PARTE 2 -- BUFFER DE 100 PACOTES
+	% ==================================================
+	\begin{frame}{Experimento com buffer de 100 pacotes}
+		\centering
+		\includegraphics[width=\textwidth,height=0.80\textheight,keepaspectratio]{../ig_starter/dados/p2/q100/p2-q100.png}
+		\par\vspace{0.1cm}
+		\small
+		\textbf{RTT médio:} 591,9 ms
+		\qquad
+		\textbf{Desvio padrão:} 127,6 ms
+	\end{frame}
+	
+	% ==================================================
+	% PARTE 2 -- BUFFER DE 20 PACOTES
+	% ==================================================
+	\begin{frame}{Experimento com buffer de 20 pacotes}
+		\centering
+		\includegraphics[width=\textwidth,height=0.80\textheight,keepaspectratio]{../ig_starter/dados/p2/q20/p2-q20.png}
+		\par\vspace{0.1cm}
+		\small
+		\textbf{RTT médio:} 132,8 ms
+		\qquad
+		\textbf{Desvio padrão:} 27,6 ms
+	\end{frame}
+	
+	% ==================================================
+	% QUESTÃO 2.1
+	% ==================================================
+	\begin{frame}{Questão 2.1 -- Localização do buffer e do atraso}
+		\small
+		\begin{center}
+			\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={font=\small}]
+				\node[draw,rounded corners] (h1) at (0,0) {$h_1$};
+				\draw[dashed] (2,-0.50) rectangle (4,0.50);
+				\node at (3,0.78) {$s_1$};
+				\draw[blue,thick] (2.15,-0.18) rectangle (3.35,0.18);
+				\draw (3.65,0) circle (0.23);
+				\node[blue] at (3,-0.79) {$B=q$ pacotes};
+				\draw[dashed] (7,-0.50) rectangle (9,0.50);
+				\node at (8,0.78) {$s_2$};
+				\draw (7.15,-0.18) rectangle (8.35,0.18);
+				\draw (8.65,0) circle (0.23);
+				\node[draw,rounded corners] (r) at (11,0) {$r$};
+				\draw[->] (h1) -- (2,0);
+				\draw[->] (4,0) -- (7,0);
+				\draw[->] (9,0) -- (r);
+				\node[corPico] at (1.15,0.35) {20 ms};
+				\node[font=\scriptsize] at (1.1,-0.35) {\texttt{h1-eth0}};
+				\node at (5.5,0.35) {$C=1{,}5$ Mb/s};
+				\node[font=\scriptsize] at (5.5,-0.35) {\texttt{s1-eth2} (gargalo)};
+				\node[font=\scriptsize] at (10,-0.35) {0 ms};
+				\node[font=\scriptsize] at (5.5,-0.68) {0 ms};
+			\end{tikzpicture}
+		\end{center}
+		\begin{itemize}
+			\setlength{\itemsep}{3pt}
+			\item \textbf{Buffer:} fila de saída de $s_1$, na interface \texttt{s1-eth2}, em direção a $s_2$.
+			\item \textbf{Atraso:} 20 ms configurados com \texttt{netem} na saída de $h_1$ (\texttt{h1-eth0}); sem atraso de propagação configurado nos demais enlaces.
+			\item \textbf{Por que na saída do emissor?} No Mininet, os dispositivos compartilham o kernel Linux. O TCP Small Queues (TSQ) pode impedir que a fila do gargalo encha.
+			\item O \texttt{netem} desvincula os pacotes do socket do emissor, contornando essa limitação e permitindo o estudo do bufferbloat.
+		\end{itemize}
+	\end{frame}
+	
+	% ==================================================
+	% QUESTÃO 2.2
+	% ==================================================
+	\begin{frame}{Questão 2.2 -- Relação entre RTT e ocupação da fila}
+		\small
+		\setlength{\abovedisplayskip}{5pt}
+		\setlength{\belowdisplayskip}{5pt}
+		\begin{columns}[T,onlytextwidth]
+			\begin{column}{0.48\textwidth}
+				\textbf{Notação}
+				\begin{itemize}
+					\setlength{\itemsep}{2pt}
+					\item $N_q$: quantidade de pacotes na fila.
+					\item $w$: tempo de espera na fila.
+					\item $R$: capacidade do enlace (bits/s).
+					\item $L$: tamanho do pacote (bits).
+					\item $\mu$: taxa de serviço (pacotes/s).
+				\end{itemize}
+				\textbf{Atraso de fila:}
+				\[
+				w\approx N_q\frac{L}{R}
+				=\frac{N_q}{R/L}=\frac{N_q}{\mu}
+				\]
+			\end{column}
+			\begin{column}{0.48\textwidth}
+				\textbf{Taxa de serviço}
+				\[
+				R=1{,}5\times10^6\;\text{bits/s}
+				\]
+				\[
+				L=1500\times8=12000\;\text{bits}
+				\]
+				\[
+				\boxed{\mu=\frac{R}{L}=125\;\text{pacotes/s}}
+				\]
+				\textbf{RTT de propagação:} 20 ms.
+			\end{column}
+		\end{columns}
+		\medskip
+		\hrule
+		\smallskip
+		\[
+		RTT\approx RTT_{\text{prop}}+w
+		\]
+		\[
+		\boxed{RTT\approx0{,}020+\frac{N_q}{125}\quad\text{(s)}}
+		\]
+	\end{frame}
+	
+	\begin{frame}{Questão 2.2 -- Comparação com os dados experimentais}
+		\small
+		\setlength{\abovedisplayskip}{4pt}
+		\setlength{\belowdisplayskip}{4pt}
+		\textbf{RTT do ping:} resultados de \texttt{plot\_cwnd.py} a partir de \texttt{ping.txt}.
+		\begin{center}
+			\renewcommand{\arraystretch}{1.1}
+			\begin{tabular}{l|c|c}
+				\hline
+				\textbf{Medida} & $q=20$ & $q=100$ \\
+				\hline
+				RTT médio & 132,8 ms & 591,9 ms \\
+				Desvio padrão & 27,6 ms & 127,6 ms \\
+				\hline
+				RTT teórico com fila cheia & 180 ms & 820 ms \\
+				Pico observado (aprox.) & 175 ms & 800 ms \\
+				\hline
+			\end{tabular}
+		\end{center}
+		\textbf{Previsão teórica para a fila cheia ($N_q=q$):}
+		\[
+		\begin{aligned}
+			q=20:\quad & RTT\approx0{,}020+\frac{20}{125}=0{,}180\;\text{s}=180\;\text{ms}\\[2pt]
+			q=100:\quad & RTT\approx0{,}020+\frac{100}{125}=0{,}820\;\text{s}=820\;\text{ms}
+		\end{aligned}
+		\]
+		\begin{itemize}
+			\setlength{\itemsep}{2pt}
+			\item Os picos observados são próximos dos valores teóricos.
+			\item O ping mede a cada 100 ms e pode não capturar o instante de fila cheia.
+			\item A fórmula é aproximada e considera pacotes de 1500 bytes.
+		\end{itemize}
+	\end{frame}
+	
+	% ==================================================
+	% QUESTÃO 3.1
+	% ==================================================
+	\begin{frame}{Questão 3.1 -- Resultados numéricos}
+		Considerando $n=2$ fluxos e $c=10$:
+		\[
+		\mathcal{U}=n\ln\left(\frac{AM}{GM}\right)
+		\qquad I=n(\rho-\ln\rho-1)
+		\]
+		\begin{center}
+			\small
+			\renewcommand{\arraystretch}{1.2}
+			\begin{tabular}{c|c|c}
+				\hline
+				& $x=(8,2)$ & $x=(4,1)$ \\
+				\hline
+				$AM$ & 5 & 2,5 \\
+				$GM$ & 4 & 2 \\
+				$\rho$ & 1 & 0,5 \\
+				\hline
+				$\mathcal{U}$ & 0,4463 & 0,4463 \\
+				$I$ & 0 & 0,3863 \\
+				\hline
+			\end{tabular}
+		\end{center}
+		\begin{itemize}
+			\small
+			\setlength{\itemsep}{0pt}
+			\item Resultados conferidos com \texttt{ig\_metrics.py}.
+			\item A injustiça permanece constante.
+			\item A ineficiência aumenta.
+		\end{itemize}
+	\end{frame}
+	
+	\begin{frame}{Questão 3.1 -- Demonstração}
+		\small
+		\setlength{\abovedisplayskip}{5pt}
+		\setlength{\belowdisplayskip}{5pt}
+		Para $\lambda>0$, temos:
+		\[AM(\lambda x)=\lambda AM(x)\]
+		\[GM(\lambda x)=\lambda GM(x)\]
+		Substituindo na fórmula da injustiça:
+		\begin{align*}
+			\mathcal{U}(\lambda x)
+			&=n\ln\left(\frac{AM(\lambda x)}{GM(\lambda x)}\right)\\[2pt]
+			&=n\ln\left(\frac{\lambda AM(x)}{\lambda GM(x)}\right)\\[2pt]
+			&=n\ln\left(\frac{AM(x)}{GM(x)}\right)
+		\end{align*}
+		\[\boxed{\mathcal{U}(\lambda x)=\mathcal{U}(x)}\]
+		\textbf{\alert{Conclusão:}} uma perda que reduz todas as janelas pelo mesmo fator não altera a injustiça.
+	\end{frame}
+	
+	% ==================================================
+	% QUESTÃO 3.2
+	% ==================================================
+	\begin{frame}{Questão 3.2 -- Resultados numéricos}
+		\small
+		\setlength{\abovedisplayskip}{4pt}
+		\setlength{\belowdisplayskip}{4pt}
+		Considerando dois fluxos:
+		\[x=(1+u,1-u)\]
+		A injustiça é calculada por:
+		\[\mathcal{U}=2\ln\left(\frac{AM(x)}{GM(x)}\right)\]
+		\begin{center}
+			\renewcommand{\arraystretch}{1.2}
+			\begin{tabular}{c|c|c|c}
+				\hline
+				$u$ & $u^2$ & $\mathcal{U}$ & $\mathcal{U}-u^2$ \\
+				\hline
+				0,20 & 0,0400 & 0,040822 & 0,000822 \\
+				0,10 & 0,0100 & 0,010050 & 0,000050 \\
+				0,05 & 0,0025 & 0,002503 & 0,000003 \\
+				\hline
+			\end{tabular}
+		\end{center}
+		\begin{itemize}
+			\small
+			\setlength{\itemsep}{0pt}
+			\item A injustiça ficou próxima de $u^2$ nos três casos.
+			\item Quanto mais próximo de zero é $u$, melhor a aproximação.
+		\end{itemize}
+		\[\boxed{\mathcal{U}\approx u^2}\]
+	\end{frame}
+	
+	
+	\begin{frame}{Questão 3.2 -- Redução da injustiça}
+		\small
+		\begin{columns}[T,onlytextwidth]
+			\begin{column}{0.44\textwidth}
+				\textbf{1. Desvio no pico}
+				\par\smallskip
+				\centering
+				\begin{tikzpicture}[x=0.95cm,y=0.75cm]
+					\draw[->] (-0.12,0) -- (4.3,0) node[right] {$t$};
+					\draw[->] (0,-0.1) -- (0,1.95) node[above] {\scriptsize cwnd};
+					\draw[thick] (0,0.7)--(1.2,1.4);
+					\draw[thick,dashed] (1.2,1.4)--(1.2,0.7);
+					\draw[thick] (1.2,0.7)--(2.4,1.4)--(2.4,0.7)--(3.6,1.4)--(3.6,0.7);
+					\fill[corPico] (1.2,1.4) circle (2.5pt) node[above right] {\scriptsize Pico};
+					\fill[corVale] (1.2,0.7) circle (2.5pt) node[below right] {\scriptsize Vale};
+				\end{tikzpicture}
+				\par\smallskip
+				$x=(1+u,1-u)$
+				\par\smallskip
+				$x_1-x_2=(1+u)-(1-u)=2u$
+				\par\smallskip
+				$\displaystyle\boxed{u=\frac{x_1-x_2}{2}}$
+			\end{column}
+			\begin{column}{0.53\textwidth}
+				\textbf{2. Perda sincronizada}
+				\par\smallskip
+				\centering
+				$\displaystyle
+				\begin{aligned}
+					d_{\text{vale}}
+					&=\textcolor{corVale}{\underbrace{\textcolor{black}{\frac{\beta x_1-\beta x_2}{2}}}_{\text{vale}}}\\[2pt]
+					&=\beta\textcolor{corPico}{\underbrace{\textcolor{black}{\frac{x_1-x_2}{2}}}_{\text{pico}}}
+					=\beta u_{\text{anterior}}
+				\end{aligned}$
+				\par\smallskip
+				\raggedright
+				No aumento aditivo, a diferença não muda. Ao recuperar a soma inicial no próximo pico:
+				\par\smallskip
+				\centering
+				$u_{\text{novo}}=\beta u_{\text{anterior}}$
+			\end{column}
+		\end{columns}
+		\par\medskip
+		\hrule
+		\smallskip
+		\textbf{3. Injustiça entre dois picos consecutivos}
+		\par\smallskip
+		\centering
+		$\displaystyle
+		\mathcal{U}_{\text{novo}}\approx (u_{\text{novo}})^2
+		=(\beta u_{\text{anterior}})^2
+		=\beta^2\underbrace{(u_{\text{anterior}})^2}_{\approx\mathcal{U}_{\text{anterior}}}$
+		\par\smallskip
+		$\boxed{\mathcal{U}_{\text{novo}}\approx\beta^2\mathcal{U}_{\text{anterior}}}$
+		\qquad\textbf{Reno:} $\beta^2=(1/2)^2=1/4$.
+	\end{frame}
+	
+	% ==================================================
+	% QUESTÃO 4.1
+	% ==================================================
+	\begin{frame}{Parte 4.1 -- Montagem experimental}
+		\begin{center}
+			\begin{tikzpicture}[scale=0.95,every node/.style={font=\small}]
+				% Emissores
+				\node[draw,rounded corners] (h1) at (0,0.8) {$h_1$};
+				\node[draw,rounded corners] (h2) at (0,-0.8) {$h_2$};
+				% Switch S1
+				\draw[dashed] (2,-0.65) rectangle (4,0.65);
+				\node at (3,0.95) {$s_1$};
+				% Fila e servidor de S1
+				\draw (2.2,-0.18) rectangle (3.35,0.18);
+				\draw (3.6,0) circle (0.25);
+				\node[blue] at (3,-1) {$B=100$ pacotes};
+				% Switch S2
+				\draw[dashed] (7,-0.65) rectangle (9,0.65);
+				\node at (8,0.95) {$s_2$};
+				% Fila e servidor de S2
+				\draw (7.2,-0.18) rectangle (8.35,0.18);
+				\draw (8.6,0) circle (0.25);
+				% Receptor
+				\node[draw,rounded corners] (r) at (11,0) {$r$};
+				% Enlaces
+				\draw[->] (h1) -- (2,0.2);
+				\draw[->] (h2) -- (2,-0.2);
+				\draw[->] (4,0) -- (7,0);
+				\draw[->] (9,0) -- (r);
+				% Gargalo
+				\node at (5.5,0.5) {$C=10$ Mb/s};
+				\node at (5.5,-0.35) {Gargalo};
+			\end{tikzpicture}
+		\end{center}
+		\begin{itemize}
+			\item Dois fluxos TCP Reno.
+			\item RTT de propagação de 40 ms para ambos.
+			\item Fluxo 1 começa em 0 s e fluxo 2 em 15 s, criando uma injustiça inicial.
+		\end{itemize}
+	\end{frame}
+	
+	\begin{frame}{Parte 4.1 -- Resultados experimentais}
+		\centering
+		\includegraphics[width=\linewidth,height=0.68\textheight,keepaspectratio]{../ig_starter/dados/p4/reno-n2-B100/rep1/p4-cwnd-reno-n2-B100.png}
+		\vspace{-0.2cm}
+		\begin{itemize}
+			\footnotesize
+			\setlength{\itemsep}{0pt}
+			\item As janelas tendem a se aproximar.
+			\item As reduções indicam eventos de perda.
+			\item Predominam perdas aparentemente sincronizadas.
+		\end{itemize}
+	\end{frame}
+	
+	% ==================================================
+	% QUESTÃO 4.2
+	% ==================================================
+	\begin{frame}{Parte 4.2 -- Decomposição pitagórica}
+		
+		\begin{columns}[c,onlytextwidth]
+			
+			% Coluna esquerda: gráfico
+			\begin{column}{0.68\textwidth}
+				\centering
+				\includegraphics[
+				width=\linewidth,
+				height=0.85\textheight,
+				keepaspectratio
+				]{../ig_starter/dados/p4/reno-n2-B100/rep1/p4-decomp-reno-n2-B100.png}
+			\end{column}
+			
+			% Coluna direita: erro máximo
+			\begin{column}{0.31\textwidth}
+				\centering
+				\small
+				
+				\[
+				D_{IS}=\mathcal{U}+I
+				\]
+				
+				\vspace{0.2cm}
+				
+				\textbf{Erro máximo}
+				
+				\par\smallskip
+				
+				Maior diferença absoluta entre a divergência
+				e a soma da injustiça com a ineficiência.
+				
+				\[
+				\max_t\left|D_{IS}-(\mathcal{U}+I)\right|
+				\]
+				
+				\[
+				\boxed{
+					\begin{gathered}
+						2{,}44\times10^{-15}\approx 0
+					\end{gathered}
+				}
+				\]
+				
+			\end{column}
+			
+		\end{columns}
+		
+	\end{frame}
+\end{document}
+
