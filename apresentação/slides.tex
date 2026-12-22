@@ -38,22 +38,54 @@
 	% ==================================================
 	% PARTE 2
 	% ==================================================
-	\begin{frame}{Parte 2 -- Bufferbloat e o dente de serra do Reno}
+	\begin{frame}{Parte 2 - Bufferbloat e o dente de serra do Reno}
 		\textbf{Objetivo:} observar como o tamanho do buffer afeta o atraso da rede.
-		\vspace{0.4cm}
-		\textbf{Ambiente experimental:}
-		\begin{itemize}
-			\item Ubuntu 24.04.3 LTS.
-			\item Mininet.
-		\end{itemize}
-		\textbf{Configuração do experimento:}
-		\begin{itemize}
-			\item TCP Reno.
-			\item Capacidade do gargalo: 1,5 Mb/s.
-			\item RTT de propagação: 20 ms.
-			\item Buffers: 100 e 20 pacotes.
-			\item Duração de cada experimento: 200 segundos.
-		\end{itemize}
+		\vspace{0.35cm}
+		\begin{center}
+			\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={font=\small}]
+				% Emissor e receptor
+				\node[draw,rounded corners,minimum width=0.9cm,minimum height=0.65cm] (h1) at (0.4,0) {$h_1$};
+				\node[draw,rounded corners,minimum width=0.9cm,minimum height=0.65cm] (r) at (12.5,0) {$r$};
+				% Switch S1: fila de saída e transmissão
+				\draw[dashed] (2.65,-0.50) rectangle (5,0.50);
+				\node at (3.825,0.80) {$s_1$};
+				\draw[blue,thick,fill=blue!8] (2.85,-0.19) rectangle (4.25,0.19);
+				\draw (4.58,0) circle (0.24);
+				% Switch S2
+				\draw[dashed] (8,-0.50) rectangle (10.35,0.50);
+				\node at (9.175,0.80) {$s_2$};
+				\draw (8.2,-0.19) rectangle (9.6,0.19);
+				\draw (9.93,0) circle (0.24);
+				% Enlaces e parâmetros do experimento
+				\draw[->,thick] (h1) -- (2.65,0);
+				\draw[->,thick] (5,0) -- (8,0);
+				\draw[->,thick] (10.35,0) -- (r);
+				\node[corPico] at (1.53,0.64) {$RTT_{\text{prop}}=20$ ms};
+				\node at (6.5,0.38) {$C=1{,}5$ Mb/s};
+				\node[font=\scriptsize] at (6.5,-0.35) {Gargalo};
+				\draw[blue,->,thick] (3.55,-0.19) -- (3.55,-0.77);
+				\node[blue,align=center] at (3.55,-1.02) {Buffer de 100 ou 20 pacotes};
+				\node[font=\scriptsize] at (0.4,-0.65) {Emissor};
+				\node[font=\scriptsize] at (12.5,-0.65) {Receptor};
+			\end{tikzpicture}
+		\end{center}
+		\vspace{0.25cm}
+		\begin{columns}[T,onlytextwidth]
+			\begin{column}{0.48\textwidth}
+				\textbf{Ambiente experimental:}
+				\begin{itemize}
+					\item Ubuntu 24.04.3 LTS.
+					\item Mininet.
+				\end{itemize}
+			\end{column}
+			\begin{column}{0.48\textwidth}
+				\textbf{Configuração do experimento:}
+				\begin{itemize}
+					\item TCP Reno.
+					\item Duração de cada experimento: 200 s.
+				\end{itemize}
+			\end{column}
+		\end{columns}
 	\end{frame}
 	
 	% ==================================================
@@ -85,7 +117,7 @@
 	% ==================================================
 	% QUESTÃO 2.1
 	% ==================================================
-	\begin{frame}{Questão 2.1 -- Localização do buffer e do atraso}
+	\begin{frame}{Pergunta 2.1 -- Localização do buffer e do atraso}
 		\small
 		\begin{center}
 			\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={font=\small}]
@@ -113,100 +145,163 @@
 		\end{center}
 		\begin{itemize}
 			\setlength{\itemsep}{3pt}
-			\item \textbf{Buffer:} fila de saída de $s_1$, na interface \texttt{s1-eth2}, em direção a $s_2$.
-			\item \textbf{Atraso:} 20 ms configurados com \texttt{netem} na saída de $h_1$ (\texttt{h1-eth0}); sem atraso de propagação configurado nos demais enlaces.
+			\item \textbf{Buffer:} fila de saída de $s_1$.
+			\item \textbf{Atraso:} 20 ms configurados com \texttt{netem} na saída de $h_1$; sem atraso de propagação configurado nos demais enlaces.
 			\item \textbf{Por que na saída do emissor?} No Mininet, os dispositivos compartilham o kernel Linux. O TCP Small Queues (TSQ) pode impedir que a fila do gargalo encha.
-			\item O \texttt{netem} desvincula os pacotes do socket do emissor, contornando essa limitação e permitindo o estudo do bufferbloat.
+			\item O \texttt{netem} desvincula os pacotes do socket do emissor, permitindo o estudo do bufferbloat.
 		\end{itemize}
 	\end{frame}
 	
 	% ==================================================
 	% QUESTÃO 2.2
 	% ==================================================
-	\begin{frame}{Questão 2.2 -- Relação entre RTT e ocupação da fila}
+	\begin{frame}{Pergunta 2.2 -- RTT e ocupação da fila}
 		\small
-		\setlength{\abovedisplayskip}{5pt}
-		\setlength{\belowdisplayskip}{5pt}
+		\setlength{\abovedisplayskip}{4pt}
+		\setlength{\belowdisplayskip}{4pt}
 		\begin{columns}[T,onlytextwidth]
-			\begin{column}{0.48\textwidth}
-				\textbf{Notação}
-				\begin{itemize}
-					\setlength{\itemsep}{2pt}
-					\item $N_q$: quantidade de pacotes na fila.
-					\item $w$: tempo de espera na fila.
-					\item $R$: capacidade do enlace (bits/s).
-					\item $L$: tamanho do pacote (bits).
-					\item $\mu$: taxa de serviço (pacotes/s).
-				\end{itemize}
-				\textbf{Atraso de fila:}
+			\begin{column}{0.43\textwidth}
+				\textbf{Dedução teórica}
+				\par\smallskip
+				$N_q$: pacotes na fila; $w$: atraso de fila.
 				\[
-				w\approx N_q\frac{L}{R}
-				=\frac{N_q}{R/L}=\frac{N_q}{\mu}
+				\mu=\frac{R}{L}=\frac{1{,}5\times10^6}{1500\times8}
+				=125\;\text{pacotes/s}
+				\]
+				\[
+				w\approx\frac{N_q L}{R}=\frac{N_q}{\mu}
+				\]
+				\[
+				RTT\approx RTT_{\text{prop}}+w
+				\]
+				\[
+				\boxed{RTT\approx0{,}020+\frac{N_q}{125}\quad\text{(s)}}
 				\]
 			\end{column}
-			\begin{column}{0.48\textwidth}
-				\textbf{Taxa de serviço}
-				\[
-				R=1{,}5\times10^6\;\text{bits/s}
-				\]
-				\[
-				L=1500\times8=12000\;\text{bits}
-				\]
-				\[
-				\boxed{\mu=\frac{R}{L}=125\;\text{pacotes/s}}
-				\]
-				\textbf{RTT de propagação:} 20 ms.
+			\begin{column}{0.55\textwidth}
+				\textbf{Comparação com os dados do ping}
+				\par\smallskip
+				\centering
+				\renewcommand{\arraystretch}{1.22}
+				\begin{tabular}{l|c|c}
+					\hline
+					Medida (ms) & $q=20$ & $q=100$ \\
+					\hline
+					RTT médio & 132,8 & 591,9 \\
+					Desvio padrão & 27,6 & 127,6 \\
+					\hline
+					RTT teórico ($N_q=q$) & 180 & 820 \\
+					Pico observado (aprox.) & 175 & 800 \\
+					\hline
+				\end{tabular}
 			\end{column}
 		\end{columns}
 		\medskip
 		\hrule
 		\smallskip
-		\[
-		RTT\approx RTT_{\text{prop}}+w
-		\]
-		\[
-		\boxed{RTT\approx0{,}020+\frac{N_q}{125}\quad\text{(s)}}
-		\]
+		\textbf{Conclusão:} os picos observados são próximos da previsão teórica.
+		O ping mede a cada 100 ms e pode não capturar o instante de fila cheia.
 	\end{frame}
 	
-	\begin{frame}{Questão 2.2 -- Comparação com os dados experimentais}
+	% ==================================================
+	% QUESTÃO 2.3
+	% ==================================================
+	\begin{frame}{Pergunta 2.3 -- Pico e vale da janela do Reno}
 		\small
-		\setlength{\abovedisplayskip}{4pt}
-		\setlength{\belowdisplayskip}{4pt}
-		\textbf{RTT do ping:} resultados de \texttt{plot\_cwnd.py} a partir de \texttt{ping.txt}.
+		\setlength{\abovedisplayskip}{5pt}
+		\setlength{\belowdisplayskip}{5pt}
+		\textbf{Previsão teórica:} para pacotes de 1500 bytes,
+		\[
+		BDP=RTT_{\text{prop}}\cdot\mu
+		=0{,}020\cdot125=2{,}5\;\text{pacotes}
+		\]
+		\[
+		W_{\text{pico}}\approx BDP+q
+		\qquad
+		\beta=\frac{W_{\text{vale}}}{W_{\text{pico}}}\approx\frac{1}{2}
+		\]
 		\begin{center}
-			\renewcommand{\arraystretch}{1.1}
+			\renewcommand{\arraystretch}{1.2}
 			\begin{tabular}{l|c|c}
 				\hline
 				\textbf{Medida} & $q=20$ & $q=100$ \\
 				\hline
-				RTT médio & 132,8 ms & 591,9 ms \\
-				Desvio padrão & 27,6 ms & 127,6 ms \\
+				Pico teórico ($BDP+q$) & 22,5 & 102,5 \\
+				Pico observado & 22 & 97 \\
+				Vale observado & 11 & 48 \\
 				\hline
-				RTT teórico com fila cheia & 180 ms & 820 ms \\
-				Pico observado (aprox.) & 175 ms & 800 ms \\
+				Razão vale/pico & $11/22=0{,}5$ & $48/97\approx0{,}495$ \\
 				\hline
 			\end{tabular}
 		\end{center}
-		\textbf{Previsão teórica para a fila cheia ($N_q=q$):}
-		\[
-		\begin{aligned}
-			q=20:\quad & RTT\approx0{,}020+\frac{20}{125}=0{,}180\;\text{s}=180\;\text{ms}\\[2pt]
-			q=100:\quad & RTT\approx0{,}020+\frac{100}{125}=0{,}820\;\text{s}=820\;\text{ms}
-		\end{aligned}
-		\]
 		\begin{itemize}
 			\setlength{\itemsep}{2pt}
-			\item Os picos observados são próximos dos valores teóricos.
-			\item O ping mede a cada 100 ms e pode não capturar o instante de fila cheia.
-			\item A fórmula é aproximada e considera pacotes de 1500 bytes.
+			\item Os picos observados são próximos de $BDP+q$.
+			\item As razões pico/vale são próximas da redução pela metade do TCP Reno.
 		\end{itemize}
+	\end{frame}
+	
+	% ==================================================
+	% QUESTÃO 2.4
+	% ==================================================
+	\begin{frame}{Pergunta 2.4 -- Tamanho do buffer e vazão}
+		\small
+		\setlength{\abovedisplayskip}{5pt}
+		\setlength{\belowdisplayskip}{5pt}
+		Se o gargalo já está ocupado, aumentar o buffer não aumenta sua capacidade de transmissão; apenas permite uma fila maior e pode aumentar o RTT.
+		\medskip
+		\begin{columns}[T,onlytextwidth]
+			\begin{column}{0.50\textwidth}
+				\textbf{Buffer mínimo teórico (Reno)}
+				\[
+				B=RTT_{\text{prop}}\cdot\mu
+				\]
+				\[
+				B=0{,}020\cdot125=2{,}5\;\text{pacotes}
+				\]
+				\[
+				\boxed{B_{\min}=\lceil 2{,}5\rceil=3\;\text{pacotes}}
+				\]
+			\end{column}
+			\begin{column}{0.46\textwidth}
+				\textbf{Vazão medida}
+				\begin{center}
+					\renewcommand{\arraystretch}{1.25}
+					\begin{tabular}{c|c}
+						\hline
+						Buffer ($q$) & Vazão (Mb/s) \\
+						\hline
+						100 & 1,4263 \\
+						20 & 1,4254 \\
+						3 & 1,4258 \\
+						\hline
+					\end{tabular}
+				\end{center}
+			\end{column}
+		\end{columns}
+		\medskip
+		\hrule
+		\smallskip
+		\begin{itemize}
+			\setlength{\itemsep}{2pt}
+			\item As vazões são aproximadamente iguais nos três experimentos.
+			\item No gráfico ampliado de $q=3$, o vale da janela observado é maior que $BDP=2{,}5$ pacotes.
+			\item Os resultados indicam que 3 pacotes são suficientes para manter o gargalo ocupado, sem necessidade de um buffer maior.
+		\end{itemize}
+	\end{frame}
+	
+	% ==================================================
+	% QUESTÃO 2.4 -- GRÁFICO AMPLIADO
+	% ==================================================
+	\begin{frame}{Pergunta 2.4 -- Gráfico ampliado ($q=3$)}
+		\centering
+		\includegraphics[width=\linewidth,height=0.82\textheight,keepaspectratio]{../ig_starter/dados/p2/q3/p2-q3-zoom.png}
 	\end{frame}
 	
 	% ==================================================
 	% QUESTÃO 3.1
 	% ==================================================
-	\begin{frame}{Questão 3.1 -- Resultados numéricos}
+	\begin{frame}{Pergunta 3.1 -- Resultados numéricos}
 		Considerando $n=2$ fluxos e $c=10$:
 		\[
 		\mathcal{U}=n\ln\left(\frac{AM}{GM}\right)
@@ -237,7 +332,7 @@
 		\end{itemize}
 	\end{frame}
 	
-	\begin{frame}{Questão 3.1 -- Demonstração}
+	\begin{frame}{Pergunta 3.1 -- Demonstração}
 		\small
 		\setlength{\abovedisplayskip}{5pt}
 		\setlength{\belowdisplayskip}{5pt}
@@ -258,7 +353,7 @@
 	% ==================================================
 	% QUESTÃO 3.2
 	% ==================================================
-	\begin{frame}{Questão 3.2 -- Resultados numéricos}
+	\begin{frame}{Pergunta 3.2 -- Resultados numéricos}
 		\small
 		\setlength{\abovedisplayskip}{4pt}
 		\setlength{\belowdisplayskip}{4pt}
@@ -288,7 +383,7 @@
 	\end{frame}
 	
 	
-	\begin{frame}{Questão 3.2 -- Redução da injustiça}
+	\begin{frame}{Pergunta 3.2 -- Redução da injustiça}
 		\small
 		\begin{columns}[T,onlytextwidth]
 			\begin{column}{0.44\textwidth}
@@ -317,17 +412,18 @@
 				\centering
 				$\displaystyle
 				\begin{aligned}
-					d_{\text{vale}}
+					u_{\text{novo}}
 					&=\textcolor{corVale}{\underbrace{\textcolor{black}{\frac{\beta x_1-\beta x_2}{2}}}_{\text{vale}}}\\[2pt]
 					&=\beta\textcolor{corPico}{\underbrace{\textcolor{black}{\frac{x_1-x_2}{2}}}_{\text{pico}}}
 					=\beta u_{\text{anterior}}
 				\end{aligned}$
 				\par\smallskip
 				\raggedright
-				No aumento aditivo, a diferença não muda. Ao recuperar a soma inicial no próximo pico:
+				%No aumento aditivo, a diferença não muda. Ao recuperar a soma inicial no próximo pico:
 				\par\smallskip
 				\centering
-				$u_{\text{novo}}=\beta u_{\text{anterior}}$
+				\vspace*{5pt}
+				$\boxed{u_{\text{novo}}=\beta u_{\text{anterior}}}$
 			\end{column}
 		\end{columns}
 		\par\medskip
@@ -348,7 +444,7 @@
 	% ==================================================
 	% QUESTÃO 4.1
 	% ==================================================
-	\begin{frame}{Parte 4.1 -- Montagem experimental}
+	\begin{frame}{Pergunta 4.1 -- Montagem experimental}
 		\begin{center}
 			\begin{tikzpicture}[scale=0.95,every node/.style={font=\small}]
 				% Emissores
@@ -386,7 +482,7 @@
 		\end{itemize}
 	\end{frame}
 	
-	\begin{frame}{Parte 4.1 -- Resultados experimentais}
+	\begin{frame}{Pergunta 4.1 -- Resultados experimentais}
 		\centering
 		\includegraphics[width=\linewidth,height=0.68\textheight,keepaspectratio]{../ig_starter/dados/p4/reno-n2-B100/rep1/p4-cwnd-reno-n2-B100.png}
 		\vspace{-0.2cm}
@@ -402,7 +498,7 @@
 	% ==================================================
 	% QUESTÃO 4.2
 	% ==================================================
-	\begin{frame}{Parte 4.2 -- Decomposição pitagórica}
+	\begin{frame}{Pergunta 4.2 -- Decomposição pitagórica}
 		
 		\begin{columns}[c,onlytextwidth]
 			
@@ -451,5 +547,16 @@
 		\end{columns}
 		
 	\end{frame}
+	
+	% ==================================================
+	% AGRADECIMENTO
+	% ==================================================
+	\begin{frame}[plain]
+		\centering
+		\vfill
+		{\Huge\bfseries Obrigada\par}
+		\vfill
+	\end{frame}
+	
+	\end{document}
 \end{document}
-

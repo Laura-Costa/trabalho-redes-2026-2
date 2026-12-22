@@ -60,14 +60,14 @@ TCP_MEM = "4096 8388608 33554432"  # tcp_rmem/tcp_wmem em todos os hosts (min pa
 
 
 class Dumbbell(Topo):
-    def build(self, n: int = 2):
-        s1 = self.addSwitch("s1")
-        s2 = self.addSwitch("s2")
-        r = self.addHost("r")
-        for i in range(1, n + 1):
-            self.addLink(self.addHost(f"h{i}"), s1)
-        self.addLink(s1, s2)  # gargalo
-        self.addLink(s2, r)
+    def build(self, n: int = 2): # Constrói a rede com n emissores
+        s1 = self.addSwitch("s1") # Cria o switch s1
+        s2 = self.addSwitch("s2")  # Cria o switch s2
+        r = self.addHost("r")  # Cria o receptor
+        for i in range(1, n + 1): # Percorre os n emissores
+            self.addLink(self.addHost(f"h{i}"), s1) # Cria e conecta cada emissor a s1
+        self.addLink(s1, s2)  # Cria o enlace de gargalo
+        self.addLink(s2, r) # Conecta s2 ao receptor
 
 
 def lista(valor: str, n: int, tipo=str) -> list:

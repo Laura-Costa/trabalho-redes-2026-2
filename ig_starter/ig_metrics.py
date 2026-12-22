@@ -116,7 +116,7 @@ def throughput_mbps(df: pd.DataFrame, t_from: float | None = None, t_to: float |
 def detect_backoffs(t, cwnd, ssthresh=None, drop_frac: float = 0.2,
                     timeout_cwnd: int = 2) -> tuple[np.ndarray, np.ndarray]:
     """Detecta reducoes de janela de UM fluxo.
-
+    
     Parametros: t, cwnd (e opcionalmente ssthresh) de um fluxo, na ordem do CSV.
     Regra sugerida: ha uma reducao na amostra k se ssthresh mudou, ou se
     cwnd[k] < (1 - drop_frac) cwnd[k-1]. Atencao: no Linux a cwnd cai aos poucos durante

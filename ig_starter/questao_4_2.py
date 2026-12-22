@@ -9,6 +9,10 @@ pasta = "dados/p4/reno-n2-B100/rep1"
 flows, meta = load_run(pasta)  # Carregar os CSVs e metadados
 t, X, nomes = aligned(flows)  # Alinhar as medições no tempo
 
+# Mostrar 10 vetores a partir dos 20 segundos
+for i in range(2000, 2010):
+    print(f"{t[i]:.2f}", X[i])
+
 # Parâmetros do experimento
 mu = [1, 1]  # Divisão justa: pesos iguais para os fluxos
 BDP = (10 * 10**6 * 0.04) / (1500 * 8)  # BDP em pacotes
@@ -51,6 +55,11 @@ axs[2].set_ylabel("D_IS")
 axs[2].set_title("Divergência de Itakura-Saito")
 axs[2].set_xlabel("Tempo (s)")
 axs[2].grid(True, alpha=0.3)
+
+
+# Marcar o instante de 67 segundos nos três gráficos
+for ax in axs:
+    ax.axvline(x=67, color="red", linestyle="--")
 
 # Ajustar o espaçamento
 plt.tight_layout()

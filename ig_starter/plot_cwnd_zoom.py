@@ -82,6 +82,9 @@ def main() -> None:
     # Amplia o intervalo de 50 a 51 segundos
     axes[-1, 0].set_xlim(50, 51)
 
+    axes[0, 0].axhline(y=2.5, color="red", linestyle="--", label="BDP = 2,5 pacotes")
+    axes[0, 0].legend()
+
     fig.tight_layout()
     fig.savefig(args.output, dpi=150)
     print(f"gravado {args.output}")

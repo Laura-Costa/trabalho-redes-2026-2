@@ -40,7 +40,7 @@
     "tc class add dev s1-eth2 parent 1: classid 1:10 htb rate 1.5mbit",
     "tc qdisc add dev s1-eth2 parent 1:10 handle 20: pfifo limit 100",
     "[h1] tc qdisc del dev h1-eth0 root 2>/dev/null || true",
-    "[h1] tc qdisc add dev h1-eth0 root netem delay 20.0ms limit 100000"
+    "[h1] tc qdisc add dev h1-eth0 root netem delay 20.0ms limit 100000"  
   ],
   "tcp_rmem_wmem": "4096 8388608 33554432",
   "estado_hosts": {

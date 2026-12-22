@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.27 (MiKTeX 25.4) (preloaded format=pdflatex 2026.7.11)  13 DEC 2026 04:44
+This is pdfTeX, Version 3.141592653-2.6-1.40.27 (MiKTeX 25.4) (preloaded format=pdflatex 2026.7.11)  22 DEC 2026 05:53
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -133,6 +133,300 @@ File: pdftex.def 2025/09/29 v1.2d Graphics/color driver for pdftex
 \Gin@req@height=\dimen158
 \Gin@req@width=\dimen159
 )
+(/home/lh/.miktex/texmfs/install/tex/latex/pgf/frontendlayer/tikz.sty
+(/home/lh/.miktex/texmfs/install/tex/latex/pgf/basiclayer/pgf.sty
+(/home/lh/.miktex/texmfs/install/tex/latex/pgf/utilities/pgfrcs.sty
+(/home/lh/.miktex/texmfs/install/tex/generic/pgf/utilities/pgfutil-common.tex
+\pgfutil@everybye=\toks21
+\pgfutil@tempdima=\dimen160
+\pgfutil@tempdimb=\dimen161
+)
+(/home/lh/.miktex/texmfs/install/tex/generic/pgf/utilities/pgfutil-latex.def
+\pgfutil@abb=\box53
+)
+(/home/lh/.miktex/texmfs/install/tex/generic/pgf/utilities/pgfrcs.code.tex
+(/home/lh/.miktex/texmfs/install/tex/generic/pgf/pgf.revision.tex)
+Package: pgfrcs 2025-08-29 v3.1.11a (3.1.11a)
+))
+Package: pgf 2025-08-29 v3.1.11a (3.1.11a)
+
+(/home/lh/.miktex/texmfs/install/tex/latex/pgf/basiclayer/pgfcore.sty
+(/home/lh/.miktex/texmfs/install/tex/latex/pgf/systemlayer/pgfsys.sty
+(/home/lh/.miktex/texmfs/install/tex/generic/pgf/systemlayer/pgfsys.code.tex
+Package: pgfsys 2025-08-29 v3.1.11a (3.1.11a)
+
+(/home/lh/.miktex/texmfs/install/tex/generic/pgf/utilities/pgfkeys.code.tex
+\pgfkeys@pathtoks=\toks22
+\pgfkeys@temptoks=\toks23
+
+(/home/lh/.miktex/texmfs/install/tex/generic/pgf/utilities/pgfkeyslibraryfilter
+ed.code.tex
+\pgfkeys@tmptoks=\toks24
+))
+\pgf@x=\dimen162
+\pgf@y=\dimen163
+\pgf@xa=\dimen164
+\pgf@ya=\dimen165
+\pgf@xb=\dimen166
+\pgf@yb=\dimen167
+\pgf@xc=\dimen168
+\pgf@yc=\dimen169
+\pgf@xd=\dimen170
+\pgf@yd=\dimen171
+\w@pgf@writea=\write3
+\r@pgf@reada=\read3
+\c@pgf@counta=\count288
+\c@pgf@countb=\count289
+\c@pgf@countc=\count290
+\c@pgf@countd=\count291
+\t@pgf@toka=\toks25
+\t@pgf@tokb=\toks26
+\t@pgf@tokc=\toks27
+\pgf@sys@id@count=\count292
+
+(/home/lh/.miktex/texmfs/install/tex/generic/pgf/systemlayer/pgf.cfg
+File: pgf.cfg 2025-08-29 v3.1.11a (3.1.11a)
+)
+Driver file for pgf: pgfsys-pdftex.def
+
+(/home/lh/.miktex/texmfs/install/tex/generic/pgf/systemlayer/pgfsys-pdftex.def
+File: pgfsys-pdftex.def 2025-08-29 v3.1.11a (3.1.11a)
+
+(/home/lh/.miktex/texmfs/install/tex/generic/pgf/systemlayer/pgfsys-common-pdf.
+def
+File: pgfsys-common-pdf.def 2025-08-29 v3.1.11a (3.1.11a)
+)))
+(/home/lh/.miktex/texmfs/install/tex/generic/pgf/systemlayer/pgfsyssoftpath.cod
+e.tex
+File: pgfsyssoftpath.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfsyssoftpath@smallbuffer@items=\count293
+\pgfsyssoftpath@bigbuffer@items=\count294
+)
+(/home/lh/.miktex/texmfs/install/tex/generic/pgf/systemlayer/pgfsysprotocol.cod
+e.tex
+File: pgfsysprotocol.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)) (/home/lh/.miktex/texmfs/install/tex/latex/xcolor/xcolor.sty
+Package: xcolor 2024/09/29 v3.02 LaTeX color extensions (UK)
+
+(/home/lh/.miktex/texmfs/install/tex/latex/graphics-cfg/color.cfg
+File: color.cfg 2016/01/02 v1.6 sample color configuration
+)
+Package xcolor Info: Driver file: pdftex.def on input line 274.
+
+(/home/lh/.miktex/texmfs/install/tex/latex/graphics/mathcolor.ltx)
+Package xcolor Info: Model `cmy' substituted by `cmy0' on input line 1349.
+Package xcolor Info: Model `hsb' substituted by `rgb' on input line 1353.
+Package xcolor Info: Model `RGB' extended on input line 1365.
+Package xcolor Info: Model `HTML' substituted by `rgb' on input line 1367.
+Package xcolor Info: Model `Hsb' substituted by `hsb' on input line 1368.
+Package xcolor Info: Model `tHsb' substituted by `hsb' on input line 1369.
+Package xcolor Info: Model `HSB' substituted by `hsb' on input line 1370.
+Package xcolor Info: Model `Gray' substituted by `gray' on input line 1371.
+Package xcolor Info: Model `wave' substituted by `hsb' on input line 1372.
+)
+(/home/lh/.miktex/texmfs/install/tex/generic/pgf/basiclayer/pgfcore.code.tex
+Package: pgfcore 2025-08-29 v3.1.11a (3.1.11a)
+
+(/home/lh/.miktex/texmfs/install/tex/generic/pgf/math/pgfmath.code.tex
+(/home/lh/.miktex/texmfs/install/tex/generic/pgf/math/pgfmathutil.code.tex)
+(/home/lh/.miktex/texmfs/install/tex/generic/pgf/math/pgfmathparser.code.tex
+\pgfmath@dimen=\dimen172
+\pgfmath@count=\count295
+\pgfmath@box=\box54
+\pgfmath@toks=\toks28
+\pgfmath@stack@operand=\toks29
+\pgfmath@stack@operation=\toks30
+)
+(/home/lh/.miktex/texmfs/install/tex/generic/pgf/math/pgfmathfunctions.code.tex
+)
+(/home/lh/.miktex/texmfs/install/tex/generic/pgf/math/pgfmathfunctions.basic.co
+de.tex)
+(/home/lh/.miktex/texmfs/install/tex/generic/pgf/math/pgfmathfunctions.trigonom
+etric.code.tex)
+(/home/lh/.miktex/texmfs/install/tex/generic/pgf/math/pgfmathfunctions.random.c
+ode.tex)
+(/home/lh/.miktex/texmfs/install/tex/generic/pgf/math/pgfmathfunctions.comparis
+on.code.tex)
+(/home/lh/.miktex/texmfs/install/tex/generic/pgf/math/pgfmathfunctions.base.cod
+e.tex)
+(/home/lh/.miktex/texmfs/install/tex/generic/pgf/math/pgfmathfunctions.round.co
+de.tex)
+(/home/lh/.miktex/texmfs/install/tex/generic/pgf/math/pgfmathfunctions.misc.cod
+e.tex)
+(/home/lh/.miktex/texmfs/install/tex/generic/pgf/math/pgfmathfunctions.integera
+rithmetics.code.tex)
+(/home/lh/.miktex/texmfs/install/tex/generic/pgf/math/pgfmathcalc.code.tex)
+(/home/lh/.miktex/texmfs/install/tex/generic/pgf/math/pgfmathfloat.code.tex
+\c@pgfmathroundto@lastzeros=\count296
+))
+(/home/lh/.miktex/texmfs/install/tex/generic/pgf/math/pgfint.code.tex)
+(/home/lh/.miktex/texmfs/install/tex/generic/pgf/basiclayer/pgfcorepoints.code.
+tex
+File: pgfcorepoints.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@picminx=\dimen173
+\pgf@picmaxx=\dimen174
+\pgf@picminy=\dimen175
+\pgf@picmaxy=\dimen176
+\pgf@pathminx=\dimen177
+\pgf@pathmaxx=\dimen178
+\pgf@pathminy=\dimen179
+\pgf@pathmaxy=\dimen180
+\pgf@xx=\dimen181
+\pgf@xy=\dimen182
+\pgf@yx=\dimen183
+\pgf@yy=\dimen184
+\pgf@zx=\dimen185
+\pgf@zy=\dimen186
+)
+(/home/lh/.miktex/texmfs/install/tex/generic/pgf/basiclayer/pgfcorepathconstruc
+t.code.tex
+File: pgfcorepathconstruct.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@path@lastx=\dimen187
+\pgf@path@lasty=\dimen188
+)
+(/home/lh/.miktex/texmfs/install/tex/generic/pgf/basiclayer/pgfcorepathusage.co
+de.tex
+File: pgfcorepathusage.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@shorten@end@additional=\dimen189
+\pgf@shorten@start@additional=\dimen190
+)
+(/home/lh/.miktex/texmfs/install/tex/generic/pgf/basiclayer/pgfcorescopes.code.
+tex
+File: pgfcorescopes.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfpic=\box55
+\pgf@hbox=\box56
+\pgf@layerbox@main=\box57
+\pgf@picture@serial@count=\count297
+)
+(/home/lh/.miktex/texmfs/install/tex/generic/pgf/basiclayer/pgfcoregraphicstate
+.code.tex
+File: pgfcoregraphicstate.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgflinewidth=\dimen191
+)
+(/home/lh/.miktex/texmfs/install/tex/generic/pgf/basiclayer/pgfcoretransformati
+ons.code.tex
+File: pgfcoretransformations.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@pt@x=\dimen192
+\pgf@pt@y=\dimen193
+\pgf@pt@temp=\dimen194
+)
+(/home/lh/.miktex/texmfs/install/tex/generic/pgf/basiclayer/pgfcorequick.code.t
+ex
+File: pgfcorequick.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)
+(/home/lh/.miktex/texmfs/install/tex/generic/pgf/basiclayer/pgfcoreobjects.code
+.tex
+File: pgfcoreobjects.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)
+(/home/lh/.miktex/texmfs/install/tex/generic/pgf/basiclayer/pgfcorepathprocessi
+ng.code.tex
+File: pgfcorepathprocessing.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)
+(/home/lh/.miktex/texmfs/install/tex/generic/pgf/basiclayer/pgfcorearrows.code.
+tex
+File: pgfcorearrows.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfarrowsep=\dimen195
+)
+(/home/lh/.miktex/texmfs/install/tex/generic/pgf/basiclayer/pgfcoreshade.code.t
+ex
+File: pgfcoreshade.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@max=\dimen196
+\pgf@sys@shading@range@num=\count298
+\pgf@shadingcount=\count299
+)
+(/home/lh/.miktex/texmfs/install/tex/generic/pgf/basiclayer/pgfcoreimage.code.t
+ex
+File: pgfcoreimage.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)
+(/home/lh/.miktex/texmfs/install/tex/generic/pgf/basiclayer/pgfcoreexternal.cod
+e.tex
+File: pgfcoreexternal.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfexternal@startupbox=\box58
+)
+(/home/lh/.miktex/texmfs/install/tex/generic/pgf/basiclayer/pgfcorelayers.code.
+tex
+File: pgfcorelayers.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)
+(/home/lh/.miktex/texmfs/install/tex/generic/pgf/basiclayer/pgfcoretransparency
+.code.tex
+File: pgfcoretransparency.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)
+(/home/lh/.miktex/texmfs/install/tex/generic/pgf/basiclayer/pgfcorepatterns.cod
+e.tex
+File: pgfcorepatterns.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)
+(/home/lh/.miktex/texmfs/install/tex/generic/pgf/basiclayer/pgfcorerdf.code.tex
+File: pgfcorerdf.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)))
+(/home/lh/.miktex/texmfs/install/tex/generic/pgf/modules/pgfmoduleshapes.code.t
+ex
+File: pgfmoduleshapes.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfnodeparttextbox=\box59
+)
+(/home/lh/.miktex/texmfs/install/tex/generic/pgf/modules/pgfmoduleplot.code.tex
+File: pgfmoduleplot.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)
+(/home/lh/.miktex/texmfs/install/tex/latex/pgf/compatibility/pgfcomp-version-0-
+65.sty
+Package: pgfcomp-version-0-65 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@nodesepstart=\dimen197
+\pgf@nodesepend=\dimen198
+)
+(/home/lh/.miktex/texmfs/install/tex/latex/pgf/compatibility/pgfcomp-version-1-
+18.sty
+Package: pgfcomp-version-1-18 2025-08-29 v3.1.11a (3.1.11a)
+)) (/home/lh/.miktex/texmfs/install/tex/latex/pgf/utilities/pgffor.sty
+(/home/lh/.miktex/texmfs/install/tex/latex/pgf/utilities/pgfkeys.sty
+(/home/lh/.miktex/texmfs/install/tex/generic/pgf/utilities/pgfkeys.code.tex))
+(/home/lh/.miktex/texmfs/install/tex/latex/pgf/math/pgfmath.sty
+(/home/lh/.miktex/texmfs/install/tex/generic/pgf/math/pgfmath.code.tex))
+(/home/lh/.miktex/texmfs/install/tex/generic/pgf/utilities/pgffor.code.tex
+Package: pgffor 2025-08-29 v3.1.11a (3.1.11a)
+\pgffor@iter=\dimen199
+\pgffor@skip=\dimen256
+\pgffor@stack=\toks31
+\pgffor@toks=\toks32
+))
+(/home/lh/.miktex/texmfs/install/tex/generic/pgf/frontendlayer/tikz/tikz.code.t
+ex
+Package: tikz 2025-08-29 v3.1.11a (3.1.11a)
+
+(/home/lh/.miktex/texmfs/install/tex/generic/pgf/libraries/pgflibraryplothandle
+rs.code.tex
+File: pgflibraryplothandlers.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@plot@mark@count=\count300
+\pgfplotmarksize=\dimen257
+)
+\tikz@lastx=\dimen258
+\tikz@lasty=\dimen259
+\tikz@lastxsaved=\dimen260
+\tikz@lastysaved=\dimen261
+\tikz@lastmovetox=\dimen262
+\tikz@lastmovetoy=\dimen263
+\tikzleveldistance=\dimen264
+\tikzsiblingdistance=\dimen265
+\tikz@figbox=\box60
+\tikz@figbox@bg=\box61
+\tikz@tempbox=\box62
+\tikz@tempbox@bg=\box63
+\tikztreelevel=\count301
+\tikznumberofchildren=\count302
+\tikznumberofcurrentchild=\count303
+\tikz@fig@count=\count304
+
+(/home/lh/.miktex/texmfs/install/tex/generic/pgf/modules/pgfmodulematrix.code.t
+ex
+File: pgfmodulematrix.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfmatrixcurrentrow=\count305
+\pgfmatrixcurrentcolumn=\count306
+\pgf@matrix@numberofcolumns=\count307
+)
+\tikz@expandcount=\count308
+
+(/home/lh/.miktex/texmfs/install/tex/generic/pgf/frontendlayer/tikz/libraries/t
+ikzlibrarytopaths.code.tex
+File: tikzlibrarytopaths.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)))
 (/home/lh/.miktex/texmfs/install/tex/latex/amsmath/amsmath.sty
 Package: amsmath 2025/07/09 v2.17z AMS math features
 \@mathmargin=\skip51
@@ -143,61 +437,61 @@ Package: amstext 2024/11/17 v2.01 AMS text
 
 (/home/lh/.miktex/texmfs/install/tex/latex/amsmath/amsgen.sty
 File: amsgen.sty 1999/11/30 v2.0 generic functions
-\@emptytoks=\toks21
-\ex@=\dimen160
+\@emptytoks=\toks33
+\ex@=\dimen266
 ))
 (/home/lh/.miktex/texmfs/install/tex/latex/amsmath/amsbsy.sty
 Package: amsbsy 1999/11/29 v1.2d Bold Symbols
-\pmbraise@=\dimen161
+\pmbraise@=\dimen267
 )
 (/home/lh/.miktex/texmfs/install/tex/latex/amsmath/amsopn.sty
 Package: amsopn 2022/04/08 v2.04 operator names
 )
-\inf@bad=\count288
+\inf@bad=\count309
 LaTeX Info: Redefining \frac on input line 233.
-\uproot@=\count289
-\leftroot@=\count290
+\uproot@=\count310
+\leftroot@=\count311
 LaTeX Info: Redefining \overline on input line 398.
 LaTeX Info: Redefining \colon on input line 409.
-\classnum@=\count291
-\DOTSCASE@=\count292
+\classnum@=\count312
+\DOTSCASE@=\count313
 LaTeX Info: Redefining \ldots on input line 495.
 LaTeX Info: Redefining \dots on input line 498.
 LaTeX Info: Redefining \cdots on input line 619.
-\Mathstrutbox@=\box53
-\strutbox@=\box54
+\Mathstrutbox@=\box64
+\strutbox@=\box65
 LaTeX Info: Redefining \big on input line 721.
 LaTeX Info: Redefining \Big on input line 722.
 LaTeX Info: Redefining \bigg on input line 723.
 LaTeX Info: Redefining \Bigg on input line 724.
-\big@size=\dimen162
+\big@size=\dimen268
 LaTeX Font Info:    Redeclaring font encoding OML on input line 742.
 LaTeX Font Info:    Redeclaring font encoding OMS on input line 743.
-\macc@depth=\count293
+\macc@depth=\count314
 LaTeX Info: Redefining \bmod on input line 904.
 LaTeX Info: Redefining \pmod on input line 909.
 LaTeX Info: Redefining \smash on input line 939.
 LaTeX Info: Redefining \relbar on input line 969.
 LaTeX Info: Redefining \Relbar on input line 970.
-\c@MaxMatrixCols=\count294
+\c@MaxMatrixCols=\count315
 \dotsspace@=\muskip17
-\c@parentequation=\count295
-\dspbrk@lvl=\count296
-\tag@help=\toks22
-\row@=\count297
-\column@=\count298
-\maxfields@=\count299
-\andhelp@=\toks23
-\eqnshift@=\dimen163
-\alignsep@=\dimen164
-\tagshift@=\dimen165
-\tagwidth@=\dimen166
-\totwidth@=\dimen167
-\lineht@=\dimen168
-\@envbody=\toks24
+\c@parentequation=\count316
+\dspbrk@lvl=\count317
+\tag@help=\toks34
+\row@=\count318
+\column@=\count319
+\maxfields@=\count320
+\andhelp@=\toks35
+\eqnshift@=\dimen269
+\alignsep@=\dimen270
+\tagshift@=\dimen271
+\tagwidth@=\dimen272
+\totwidth@=\dimen273
+\lineht@=\dimen274
+\@envbody=\toks36
 \multlinegap=\skip52
 \multlinetaggap=\skip53
-\mathdisplay@stack=\toks25
+\mathdisplay@stack=\toks37
 LaTeX Info: Redefining \[ on input line 2950.
 LaTeX Info: Redefining \] on input line 2951.
 )
@@ -242,19 +536,19 @@ Package: gettitlestring 2019/12/15 v1.6 Cleanup title references (HO)
 (/home/lh/.miktex/texmfs/install/tex/latex/kvoptions/kvoptions.sty
 Package: kvoptions 2022-06-15 v3.15 Key value format for package options (HO)
 ))
-\c@section@level=\count300
+\c@section@level=\count321
 )
 (/home/lh/.miktex/texmfs/install/tex/latex/etoolbox/etoolbox.sty
 Package: etoolbox 2025/10/02 v2.5m e-TeX tools for LaTeX (JAW)
-\etb@tempcnta=\count301
+\etb@tempcnta=\count322
 )
 (/home/lh/.miktex/texmfs/install/tex/generic/stringenc/stringenc.sty
 Package: stringenc 2019/11/29 v1.12 Convert strings between diff. encodings (HO
 )
 )
-\@linkdim=\dimen169
-\Hy@linkcounter=\count302
-\Hy@pagecounter=\count303
+\@linkdim=\dimen275
+\Hy@linkcounter=\count323
+\Hy@pagecounter=\count324
 
 (/home/lh/.miktex/texmfs/install/tex/latex/hyperref/pd1enc.def
 File: pd1enc.def 2025-07-12 v7.01o Hyperref: PDFDocEncoding definition (HO)
@@ -264,7 +558,7 @@ Now handling font encoding PD1 ...
 (/home/lh/.miktex/texmfs/install/tex/generic/intcalc/intcalc.sty
 Package: intcalc 2019/12/15 v1.3 Expandable calculations with integers (HO)
 )
-\Hy@SavedSpaceFactor=\count304
+\Hy@SavedSpaceFactor=\count325
 
 (/home/lh/.miktex/texmfs/install/tex/latex/hyperref/puenc.def
 File: puenc.def 2025-07-12 v7.01o Hyperref: PDF Unicode definition (HO)
@@ -278,14 +572,14 @@ Package hyperref Info: Plain pages OFF on input line 4210.
 Package hyperref Info: Backreferencing OFF on input line 4215.
 Package hyperref Info: Implicit mode ON; LaTeX internals redefined.
 Package hyperref Info: Bookmarks ON on input line 4462.
-\c@Hy@tempcnt=\count305
+\c@Hy@tempcnt=\count326
 
 (/home/lh/.miktex/texmfs/install/tex/latex/url/url.sty
 \Urlmuskip=\muskip18
 Package: url 2013/09/16  ver 3.4  Verb mode for urls, etc.
 )
 LaTeX Info: Redefining \url on input line 4801.
-\XeTeXLinkMargin=\dimen170
+\XeTeXLinkMargin=\dimen276
 
 (/home/lh/.miktex/texmfs/install/tex/generic/bitset/bitset.sty
 Package: bitset 2019/12/09 v1.3 Handle bit-vector datatype (HO)
@@ -294,9 +588,9 @@ Package: bitset 2019/12/09 v1.3 Handle bit-vector datatype (HO)
 Package: bigintcalc 2019/12/15 v1.5 Expandable calculations on big integers (HO
 )
 ))
-\Fld@menulength=\count306
-\Field@Width=\dimen171
-\Fld@charsize=\dimen172
+\Fld@menulength=\count327
+\Field@Width=\dimen277
+\Fld@charsize=\dimen278
 Package hyperref Info: Hyper figures OFF on input line 6078.
 Package hyperref Info: Link nesting OFF on input line 6083.
 Package hyperref Info: Hyper index ON on input line 6086.
@@ -304,16 +598,16 @@ Package hyperref Info: backreferencing OFF on input line 6093.
 Package hyperref Info: Link coloring OFF on input line 6098.
 Package hyperref Info: Link coloring with OCG OFF on input line 6103.
 Package hyperref Info: PDF/A mode OFF on input line 6108.
-\Hy@abspage=\count307
-\c@Item=\count308
-\c@Hfootnote=\count309
+\Hy@abspage=\count328
+\c@Item=\count329
+\c@Hfootnote=\count330
 )
 Package hyperref Info: Driver (autodetected): hpdftex.
 
 (/home/lh/.miktex/texmfs/install/tex/latex/hyperref/hpdftex.def
 File: hpdftex.def 2025-07-12 v7.01o Hyperref driver for pdfTeX
-\Fld@listcount=\count310
-\c@bookmark@seq@number=\count311
+\Fld@listcount=\count331
+\c@bookmark@seq@number=\count332
 
 (/home/lh/.miktex/texmfs/install/tex/latex/rerunfilecheck/rerunfilecheck.sty
 Package: rerunfilecheck 2025-06-21 v1.11 Rerun checks for auxiliary files (HO)
@@ -327,7 +621,7 @@ Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 2
 \Hy@SectionHShift=\skip54
 ) (/home/lh/.miktex/texmfs/install/tex/latex/l3backend/l3backend-pdftex.def
 File: l3backend-pdftex.def 2025-10-09 L3 backend support: PDF output (pdfTeX)
-\l__color_backend_stack_int=\count312
+\l__color_backend_stack_int=\count333
 )
 (relatorio_redes.aux
 Package babel Info: 'brazil' activates 'portuges' shorthands.
@@ -335,24 +629,24 @@ Package babel Info: 'brazil' activates 'portuges' shorthands.
 )
 \openout1 = `relatorio_redes.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 11.
-LaTeX Font Info:    ... okay on input line 11.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 11.
-LaTeX Font Info:    ... okay on input line 11.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 11.
-LaTeX Font Info:    ... okay on input line 11.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 11.
-LaTeX Font Info:    ... okay on input line 11.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 11.
-LaTeX Font Info:    ... okay on input line 11.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 11.
-LaTeX Font Info:    ... okay on input line 11.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 11.
-LaTeX Font Info:    ... okay on input line 11.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 11.
-LaTeX Font Info:    ... okay on input line 11.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 11.
-LaTeX Font Info:    ... okay on input line 11.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 12.
+LaTeX Font Info:    ... okay on input line 12.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 12.
+LaTeX Font Info:    ... okay on input line 12.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 12.
+LaTeX Font Info:    ... okay on input line 12.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 12.
+LaTeX Font Info:    ... okay on input line 12.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 12.
+LaTeX Font Info:    ... okay on input line 12.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 12.
+LaTeX Font Info:    ... okay on input line 12.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 12.
+LaTeX Font Info:    ... okay on input line 12.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 12.
+LaTeX Font Info:    ... okay on input line 12.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 12.
+LaTeX Font Info:    ... okay on input line 12.
 
 *geometry* driver: auto-detecting
 *geometry* detected driver: pdftex
@@ -390,17 +684,17 @@ LaTeX Font Info:    ... okay on input line 11.
 
 (/home/lh/.miktex/texmfs/install/tex/context/base/mkii/supp-pdf.mkii
 [Loading MPS to PDF converter (version 2006.09.02).]
-\scratchcounter=\count313
-\scratchdimen=\dimen173
-\scratchbox=\box55
-\nofMPsegments=\count314
-\nofMParguments=\count315
-\everyMPshowfont=\toks26
-\MPscratchCnt=\count316
-\MPscratchDim=\dimen174
-\MPnumerator=\count317
-\makeMPintoPDFobject=\count318
-\everyMPtoPDFconversion=\toks27
+\scratchcounter=\count334
+\scratchdimen=\dimen279
+\scratchbox=\box66
+\nofMPsegments=\count335
+\nofMParguments=\count336
+\everyMPshowfont=\toks38
+\MPscratchCnt=\count337
+\MPscratchDim=\dimen280
+\MPnumerator=\count338
+\makeMPintoPDFobject=\count339
+\everyMPtoPDFconversion=\toks39
 ) (/home/lh/.miktex/texmfs/install/tex/latex/epstopdf-pkg/epstopdf-base.sty
 Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
 Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
@@ -409,18 +703,19 @@ Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
 (/home/lh/.miktex/texmfs/install/tex/latex/00miktex/epstopdf-sys.cfg
 File: epstopdf-sys.cfg 2021/03/18 v2.0 Configuration of epstopdf for MiKTeX
 ))
-Package hyperref Info: Link coloring OFF on input line 11.
+Package hyperref Info: Link coloring OFF on input line 12.
 
 (relatorio_redes.out) (relatorio_redes.out)
-\@outlinefile=\write3
-\openout3 = `relatorio_redes.out'.
+\@outlinefile=\write4
+\openout4 = `relatorio_redes.out'.
 
  [1
 
 {/home/lh/.miktex/texmfs/data/fonts/map/pdftex/pdftex.map}]
-Overfull \hbox (13.98845pt too wide) in paragraph at lines 52--55
-[]\T1/cmr/m/n/12 Foram carregados os módulos sch_netem e sch_red do Linux para 
-permitir a configuração
+Overfull \hbox (14.74109pt too wide) in paragraph at lines 61--64
+[]\T1/cmr/m/n/12 Foram carregados os módulos \T1/cmtt/m/n/12 sch_netem \T1/cmr/
+m/n/12 e \T1/cmtt/m/n/12 sch_red \T1/cmr/m/n/12 do Linux para permitir a config
+uração
  []
 
 
@@ -428,22 +723,88 @@ pdfTeX warning (ext4): destination with the same identifier (name{page.1}) has
 been already used, duplicate ignored
 <to be read again> 
                    \relax 
-l.60 	\newpage
+l.69 	\newpage
                [1]
-<../ig_starter/dados/p2/q100/p2-q100.png, id=20, 650.43pt x 592.614pt>
+<../ig_starter/dados/p2/q100/p2-q100.png, id=23, 650.43pt x 592.614pt>
 File: ../ig_starter/dados/p2/q100/p2-q100.png Graphic file (type png)
 <use ../ig_starter/dados/p2/q100/p2-q100.png>
 Package pdftex.def Info: ../ig_starter/dados/p2/q100/p2-q100.png  used on input
- line 68.
+ line 86.
 (pdftex.def)             Requested size: 455.24411pt x 414.7908pt.
-<../ig_starter/dados/p2/q20/p2-q20.png, id=22, 650.43pt x 592.614pt>
+<../ig_starter/dados/p2/q20/p2-q20.png, id=25, 650.43pt x 592.614pt>
 File: ../ig_starter/dados/p2/q20/p2-q20.png Graphic file (type png)
 <use ../ig_starter/dados/p2/q20/p2-q20.png>
 Package pdftex.def Info: ../ig_starter/dados/p2/q20/p2-q20.png  used on input l
-ine 93.
+ine 111.
 (pdftex.def)             Requested size: 455.24411pt x 414.7908pt.
  [2 <../ig_starter/dados/p2/q100/p2-q100.png>] [3 <../ig_starter/dados/p2/q20/p
-2-q20.png>] (relatorio_redes.aux)
+2-q20.png>]
+LaTeX Font Info:    Font shape `T1/cmtt/bx/n' in size <12> not available
+(Font)              Font shape `T1/cmtt/m/n' tried instead on input line 190.
+ [4]
+Overfull \hbox (18.82214pt too wide) in paragraph at lines 337--340
+[]\T1/cmr/m/n/12 Quando a fila está cheia, espera-se que a janela de congestion
+amento seja aproximadamente
+ []
+
+
+Overfull \hbox (0.76805pt too wide) in paragraph at lines 357--360
+[]\T1/cmr/m/n/12 Os picos e vales observados correspondem ao máximo e ao mínimo
+ da coluna \T1/cmtt/m/n/12 cwnd_pkts
+ []
+
+[5]
+Overfull \hbox (19.50514pt too wide) in paragraph at lines 382--385
+[]\T1/cmr/m/n/12 Entretanto, isso não explica completamente a diferença observa
+da, pois o pico experimental
+ []
+
+[6]
+Overfull \hbox (24.204pt too wide) in paragraph at lines 455--460
+[]\T1/cmr/m/n/12 As vazões médias de dados recebidos foram obtidas a partir dos
+ arquivos \T1/cmtt/m/n/12 iperf_flow1.json
+ []
+
+
+Overfull \hbox (22.21571pt too wide) in paragraph at lines 455--460
+\T1/cmr/m/n/12 de cada experimento, utilizando o campo \T1/cmtt/m/n/12 end.sum_
+received.bits_per_second \T1/cmr/m/n/12 e convertendo
+ []
+
+<../ig_starter/dados/p2/q3/p2-q3-zoom.png, id=69, 650.43pt x 592.614pt>
+File: ../ig_starter/dados/p2/q3/p2-q3-zoom.png Graphic file (type png)
+<use ../ig_starter/dados/p2/q3/p2-q3-zoom.png>
+Package pdftex.def Info: ../ig_starter/dados/p2/q3/p2-q3-zoom.png  used on inpu
+t line 481.
+(pdftex.def)             Requested size: 455.24411pt x 414.7908pt.
+[7 <../ig_starter/dados/p2/q3/p2-q3-zoom.png>] [8] [9] [10] [11] [12] [13]
+<../ig_starter/dados/p4/reno-n2-B100/rep1/p4-cwnd-reno-n2-B100.png, id=115, 650
+.43pt x 303.534pt>
+File: ../ig_starter/dados/p4/reno-n2-B100/rep1/p4-cwnd-reno-n2-B100.png Graphic
+ file (type png)
+<use ../ig_starter/dados/p4/reno-n2-B100/rep1/p4-cwnd-reno-n2-B100.png>
+Package pdftex.def Info: ../ig_starter/dados/p4/reno-n2-B100/rep1/p4-cwnd-reno-
+n2-B100.png  used on input line 1004.
+(pdftex.def)             Requested size: 455.24411pt x 212.45381pt.
+
+[14]
+Overfull \hbox (7.78853pt too wide) in paragraph at lines 1024--1026
+[]\T1/cmr/m/n/12 As quedas das janelas de congestionamento permitem identificar
+ visualmente os possíveis
+ []
+
+[15 <../ig_starter/dados/p4/reno-n2-B100/rep1/p4-cwnd-reno-n2-B100.png>]
+<../ig_starter/dados/p4/reno-n2-B100/rep1/p4-decomp-reno-n2-B100.png, id=135, 8
+67.24pt x 650.43pt>
+File: ../ig_starter/dados/p4/reno-n2-B100/rep1/p4-decomp-reno-n2-B100.png Graph
+ic file (type png)
+<use ../ig_starter/dados/p4/reno-n2-B100/rep1/p4-decomp-reno-n2-B100.png>
+Package pdftex.def Info: ../ig_starter/dados/p4/reno-n2-B100/rep1/p4-decomp-ren
+o-n2-B100.png  used on input line 1097.
+(pdftex.def)             Requested size: 455.24411pt x 341.43124pt.
+
+[16 <../ig_starter/dados/p4/reno-n2-B100/rep1/p4-decomp-reno-n2-B100.png>]
+[17] [18] [19] (relatorio_redes.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2025-11-06>
@@ -452,25 +813,43 @@ Package rerunfilecheck Info: File `relatorio_redes.out' has not changed.
 (rerunfilecheck)             Checksum: D41D8CD98F00B204E9800998ECF8427E;0.
  ) 
 Here is how much of TeX's memory you used:
- 10937 strings out of 469808
- 170139 string characters out of 5470651
- 594426 words of memory out of 5000000
- 39443 multiletter control sequences out of 15000+600000
- 637959 words of font info for 62 fonts, out of 8000000 for 9000
+ 21581 strings out of 469808
+ 400000 string characters out of 5470651
+ 805045 words of memory out of 5000000
+ 49818 multiletter control sequences out of 15000+600000
+ 646324 words of font info for 84 fonts, out of 8000000 for 9000
  0 hyphenation exceptions out of 8191
- 75i,5n,79p,243b,541s stack positions out of 10000i,1000n,20000p,200000b,200000s
- </home/lh/.miktex/texmfs/data/fonts/pk/ljfour/jknappen/ec/dpi600/ecbx1200.pk
-> </home/lh/.miktex/texmfs/data/fonts/pk/ljfour/jknappen/ec/dpi600/ecbx1440.pk>
- </home/lh/.miktex/texmfs/data/fonts/pk/ljfour/jknappen/ec/dpi600/tcrm1200.pk> 
-</home/lh/.miktex/texmfs/data/fonts/pk/ljfour/jknappen/ec/dpi600/ectt1200.pk> <
-/home/lh/.miktex/texmfs/data/fonts/pk/ljfour/jknappen/ec/dpi600/ecrm1200.pk> </
-home/lh/.miktex/texmfs/data/fonts/pk/ljfour/jknappen/ec/dpi600/ecbx2074.pk> </h
-ome/lh/.miktex/texmfs/data/fonts/pk/ljfour/jknappen/ec/dpi600/ecrm1440.pk> </ho
-me/lh/.miktex/texmfs/data/fonts/pk/ljfour/jknappen/ec/dpi600/ecrm1728.pk> </hom
-e/lh/.miktex/texmfs/data/fonts/pk/ljfour/jknappen/ec/dpi600/ecbx1728.pk>
-Output written on relatorio_redes.pdf (4 pages, 544600 bytes).
+ 84i,17n,104p,436b,720s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ </home/lh/.miktex/texmfs/data/fonts/pk/ljfour/jknappen/ec/dpi600/ectt1095.pk
+> </home/lh/.miktex/texmfs/data/fonts/pk/ljfour/jknappen/ec/dpi600/ecrm1000.pk>
+ </home/lh/.miktex/texmfs/data/fonts/pk/ljfour/jknappen/ec/dpi600/ectt1000.pk> 
+</home/lh/.miktex/texmfs/data/fonts/pk/ljfour/jknappen/ec/dpi600/ecrm0600.pk> <
+/home/lh/.miktex/texmfs/data/fonts/pk/ljfour/jknappen/ec/dpi600/ecrm0800.pk> </
+home/lh/.miktex/texmfs/data/fonts/pk/ljfour/jknappen/ec/dpi600/ectt0800.pk> </h
+ome/lh/.miktex/texmfs/data/fonts/pk/ljfour/jknappen/ec/dpi600/ecrm1095.pk> </ho
+me/lh/.miktex/texmfs/data/fonts/pk/ljfour/jknappen/ec/dpi600/ecbx1200.pk> </hom
+e/lh/.miktex/texmfs/data/fonts/pk/ljfour/jknappen/ec/dpi600/ecbx1440.pk> </home
+/lh/.miktex/texmfs/data/fonts/pk/ljfour/jknappen/ec/dpi600/tcrm1200.pk> </home/
+lh/.miktex/texmfs/data/fonts/pk/ljfour/jknappen/ec/dpi600/ectt1200.pk> </home/l
+h/.miktex/texmfs/data/fonts/pk/ljfour/jknappen/ec/dpi600/ecrm1200.pk> </home/lh
+/.miktex/texmfs/data/fonts/pk/ljfour/jknappen/ec/dpi600/ecbx2074.pk> </home/lh/
+.miktex/texmfs/data/fonts/pk/ljfour/jknappen/ec/dpi600/ecrm1440.pk> </home/lh/.
+miktex/texmfs/data/fonts/pk/ljfour/jknappen/ec/dpi600/ecrm1728.pk> </home/lh/.m
+iktex/texmfs/data/fonts/pk/ljfour/jknappen/ec/dpi600/ecbx1728.pk></home/lh/.mik
+tex/texmfs/install/fonts/type1/public/amsfonts/cm/cmex10.pfb></home/lh/.miktex/
+texmfs/install/fonts/type1/public/amsfonts/cm/cmmi10.pfb></home/lh/.miktex/texm
+fs/install/fonts/type1/public/amsfonts/cm/cmmi12.pfb></home/lh/.miktex/texmfs/i
+nstall/fonts/type1/public/amsfonts/cm/cmmi6.pfb></home/lh/.miktex/texmfs/instal
+l/fonts/type1/public/amsfonts/cm/cmmi8.pfb></home/lh/.miktex/texmfs/install/fon
+ts/type1/public/amsfonts/cm/cmmib10.pfb></home/lh/.miktex/texmfs/install/fonts/
+type1/public/amsfonts/cm/cmr10.pfb></home/lh/.miktex/texmfs/install/fonts/type1
+/public/amsfonts/cm/cmr12.pfb></home/lh/.miktex/texmfs/install/fonts/type1/publ
+ic/amsfonts/cm/cmr8.pfb></home/lh/.miktex/texmfs/install/fonts/type1/public/ams
+fonts/cm/cmsy10.pfb></home/lh/.miktex/texmfs/install/fonts/type1/public/amsfont
+s/cm/cmsy8.pfb>
+Output written on relatorio_redes.pdf (20 pages, 1614071 bytes).
 PDF statistics:
- 284 PDF objects out of 1000 (max. 8388607)
- 10 named destinations out of 1000 (max. 500000)
- 11 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 706 PDF objects out of 1000 (max. 8388607)
+ 51 named destinations out of 1000 (max. 500000)
+ 38 words of extra memory for PDF output out of 10000 (max. 10000000)
 
