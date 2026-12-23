@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.27 (MiKTeX 25.4) (preloaded format=pdflatex 2026.7.11)  22 DEC 2026 05:53
+This is pdfTeX, Version 3.141592653-2.6-1.40.27 (MiKTeX 25.4) (preloaded format=pdflatex 2026.7.11)  23 DEC 2026 07:08
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -737,74 +737,93 @@ File: ../ig_starter/dados/p2/q20/p2-q20.png Graphic file (type png)
 Package pdftex.def Info: ../ig_starter/dados/p2/q20/p2-q20.png  used on input l
 ine 111.
 (pdftex.def)             Requested size: 455.24411pt x 414.7908pt.
- [2 <../ig_starter/dados/p2/q100/p2-q100.png>] [3 <../ig_starter/dados/p2/q20/p
-2-q20.png>]
+ [2 <../ig_starter/dados/p2/q100/p2-q100.png>]
+Overfull \hbox (5.57115pt too wide) in paragraph at lines 131--135
+[]\T1/cmr/m/n/12 A janela precisa crescer menos até ocorrer uma perda, pois há 
+menos espaço disponível
+ []
+
+[3 <../ig_starter/dados/p2/q20/p2-q20.png>]
 LaTeX Font Info:    Font shape `T1/cmtt/bx/n' in size <12> not available
-(Font)              Font shape `T1/cmtt/m/n' tried instead on input line 190.
+(Font)              Font shape `T1/cmtt/m/n' tried instead on input line 200.
  [4]
-Overfull \hbox (18.82214pt too wide) in paragraph at lines 337--340
+Overfull \hbox (2.76747pt too wide) in paragraph at lines 336--339
+[]\T1/cmr/m/n/12 Os valores experimentais ficaram próximos dos valores teóricos
+, apresentando diferenças
+ []
+
+[5]
+Overfull \hbox (18.82214pt too wide) in paragraph at lines 409--412
 []\T1/cmr/m/n/12 Quando a fila está cheia, espera-se que a janela de congestion
 amento seja aproximadamente
  []
 
-
-Overfull \hbox (0.76805pt too wide) in paragraph at lines 357--360
-[]\T1/cmr/m/n/12 Os picos e vales observados correspondem ao máximo e ao mínimo
- da coluna \T1/cmtt/m/n/12 cwnd_pkts
- []
-
-[5]
-Overfull \hbox (19.50514pt too wide) in paragraph at lines 382--385
+[6]
+Overfull \hbox (19.50514pt too wide) in paragraph at lines 454--457
 []\T1/cmr/m/n/12 Entretanto, isso não explica completamente a diferença observa
 da, pois o pico experimental
  []
 
-[6]
-Overfull \hbox (24.204pt too wide) in paragraph at lines 455--460
+
+Overfull \hbox (24.204pt too wide) in paragraph at lines 527--532
 []\T1/cmr/m/n/12 As vazões médias de dados recebidos foram obtidas a partir dos
  arquivos \T1/cmtt/m/n/12 iperf_flow1.json
  []
 
 
-Overfull \hbox (22.21571pt too wide) in paragraph at lines 455--460
+Overfull \hbox (22.21571pt too wide) in paragraph at lines 527--532
 \T1/cmr/m/n/12 de cada experimento, utilizando o campo \T1/cmtt/m/n/12 end.sum_
 received.bits_per_second \T1/cmr/m/n/12 e convertendo
  []
 
-<../ig_starter/dados/p2/q3/p2-q3-zoom.png, id=69, 650.43pt x 592.614pt>
+[7]
+<../ig_starter/dados/p2/q3/p2-q3-zoom.png, id=77, 650.43pt x 592.614pt>
 File: ../ig_starter/dados/p2/q3/p2-q3-zoom.png Graphic file (type png)
 <use ../ig_starter/dados/p2/q3/p2-q3-zoom.png>
 Package pdftex.def Info: ../ig_starter/dados/p2/q3/p2-q3-zoom.png  used on inpu
-t line 481.
+t line 553.
 (pdftex.def)             Requested size: 455.24411pt x 414.7908pt.
-[7 <../ig_starter/dados/p2/q3/p2-q3-zoom.png>] [8] [9] [10] [11] [12] [13]
-<../ig_starter/dados/p4/reno-n2-B100/rep1/p4-cwnd-reno-n2-B100.png, id=115, 650
+ [8 <../ig_starter/dados/p2/q3/p2-q3-zoom.png>] [9] [10] [11] [12] [13]
+<../ig_starter/dados/p4/reno-n2-B100/rep1/p4-cwnd-reno-n2-B100.png, id=119, 650
 .43pt x 303.534pt>
 File: ../ig_starter/dados/p4/reno-n2-B100/rep1/p4-cwnd-reno-n2-B100.png Graphic
  file (type png)
 <use ../ig_starter/dados/p4/reno-n2-B100/rep1/p4-cwnd-reno-n2-B100.png>
 Package pdftex.def Info: ../ig_starter/dados/p4/reno-n2-B100/rep1/p4-cwnd-reno-
-n2-B100.png  used on input line 1004.
+n2-B100.png  used on input line 1076.
 (pdftex.def)             Requested size: 455.24411pt x 212.45381pt.
 
 [14]
-Overfull \hbox (7.78853pt too wide) in paragraph at lines 1024--1026
+Overfull \hbox (7.78853pt too wide) in paragraph at lines 1096--1098
 []\T1/cmr/m/n/12 As quedas das janelas de congestionamento permitem identificar
  visualmente os possíveis
  []
 
 [15 <../ig_starter/dados/p4/reno-n2-B100/rep1/p4-cwnd-reno-n2-B100.png>]
-<../ig_starter/dados/p4/reno-n2-B100/rep1/p4-decomp-reno-n2-B100.png, id=135, 8
+<../ig_starter/dados/p4/reno-n2-B100/rep1/p4-decomp-reno-n2-B100.png, id=139, 8
 67.24pt x 650.43pt>
 File: ../ig_starter/dados/p4/reno-n2-B100/rep1/p4-decomp-reno-n2-B100.png Graph
 ic file (type png)
 <use ../ig_starter/dados/p4/reno-n2-B100/rep1/p4-decomp-reno-n2-B100.png>
 Package pdftex.def Info: ../ig_starter/dados/p4/reno-n2-B100/rep1/p4-decomp-ren
-o-n2-B100.png  used on input line 1097.
+o-n2-B100.png  used on input line 1169.
 (pdftex.def)             Requested size: 455.24411pt x 341.43124pt.
 
 [16 <../ig_starter/dados/p4/reno-n2-B100/rep1/p4-decomp-reno-n2-B100.png>]
-[17] [18] [19] (relatorio_redes.aux)
+[17] [18] [19] [20]
+<../ig_starter/dados/p5/p5-scaling.png, id=175, 555.0336pt x 378.4539pt>
+File: ../ig_starter/dados/p5/p5-scaling.png Graphic file (type png)
+<use ../ig_starter/dados/p5/p5-scaling.png>
+Package pdftex.def Info: ../ig_starter/dados/p5/p5-scaling.png  used on input l
+ine 1569.
+(pdftex.def)             Requested size: 432.48051pt x 294.8868pt.
+ [21 <../ig_starter/dados/p5/p5-scaling.png>] [22]
+Overfull \hbox (3.20306pt too wide) in paragraph at lines 1669--1673
+\T1/cmr/m/n/12 Realizamos todas as etapas do trabalho juntas, sem divisão de ta
+refas. Ambas participamos
+ []
+
+[23] (relatorio_redes.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2025-11-06>
@@ -813,11 +832,11 @@ Package rerunfilecheck Info: File `relatorio_redes.out' has not changed.
 (rerunfilecheck)             Checksum: D41D8CD98F00B204E9800998ECF8427E;0.
  ) 
 Here is how much of TeX's memory you used:
- 21581 strings out of 469808
- 400000 string characters out of 5470651
+ 21615 strings out of 469808
+ 400609 string characters out of 5470651
  805045 words of memory out of 5000000
- 49818 multiletter control sequences out of 15000+600000
- 646324 words of font info for 84 fonts, out of 8000000 for 9000
+ 49829 multiletter control sequences out of 15000+600000
+ 647462 words of font info for 88 fonts, out of 8000000 for 9000
  0 hyphenation exceptions out of 8191
  84i,17n,104p,436b,720s stack positions out of 10000i,1000n,20000p,200000b,200000s
  </home/lh/.miktex/texmfs/data/fonts/pk/ljfour/jknappen/ec/dpi600/ectt1095.pk
@@ -847,9 +866,9 @@ type1/public/amsfonts/cm/cmr10.pfb></home/lh/.miktex/texmfs/install/fonts/type1
 ic/amsfonts/cm/cmr8.pfb></home/lh/.miktex/texmfs/install/fonts/type1/public/ams
 fonts/cm/cmsy10.pfb></home/lh/.miktex/texmfs/install/fonts/type1/public/amsfont
 s/cm/cmsy8.pfb>
-Output written on relatorio_redes.pdf (20 pages, 1614071 bytes).
+Output written on relatorio_redes.pdf (24 pages, 1741655 bytes).
 PDF statistics:
- 706 PDF objects out of 1000 (max. 8388607)
- 51 named destinations out of 1000 (max. 500000)
- 38 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 776 PDF objects out of 1000 (max. 8388607)
+ 73 named destinations out of 1000 (max. 500000)
+ 43 words of extra memory for PDF output out of 10000 (max. 10000000)
 

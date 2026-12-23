@@ -42,6 +42,21 @@ Calculados por `plot_cwnd.py`, utilizando os arquivos `ping.txt`.
 head -n 10 dados/p2/q100/ping.txt
 ```
 
+```bash
+python3 - <<'PY'
+from plot_cwnd import load_ping
+
+for q in (20, 100):
+    df = load_ping(f"dados/p2/q{q}/ping.txt", 0)
+    print(f"Buffer {q}: RTT máximo = {df['rtt_ms'].max()} ms")
+PY
+```
+
+```bash
+sudo python3 dumbbell.py --n 1 --cc reno --rtt-ms 20 --bw 1.5 --buffer 20 --duration 200 --qmon --out dados/p2/q20-sem-ping
+PY
+```
+
 ### 2.3 — Pico e vale da janela
 
 ```bash

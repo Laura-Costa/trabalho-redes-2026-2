@@ -120,10 +120,20 @@
 	enquanto a ocupação da fila varia aproximadamente
 	entre 7 e 20 pacotes.
 	
-	Os ciclos do dente de serra são mais curtos do que
-	no experimento com buffer de 100 pacotes, pois o
-	RTT é menor e a janela precisa crescer menos até
-	ocorrer uma perda.
+	Os ciclos do dente de serra são mais curtos do que no
+	experimento com buffer de 100 pacotes por dois motivos:
+	
+	\begin{itemize}
+		\item O RTT é menor, pois o buffer menor limita a
+		quantidade de pacotes acumulados na fila, reduzindo
+		o tempo de espera W, que contribui para o RTT.
+		
+		\item A janela precisa crescer menos até ocorrer
+		uma perda, pois há menos espaço disponível no
+		buffer, fazendo com que a fila fique cheia com
+		uma janela de congestionamento menor.
+	\end{itemize}
+	
 	
 	Foram coletadas 1982 amostras de RTT do ping, obtendo-se:
 	
@@ -238,7 +248,9 @@
 	
 	\subsubsection*{Questão 2.2 -- RTT e ocupação da fila}
 	
-	Os valores de RTT médio e desvio padrão foram obtidos
+	\paragraph*{RTT médio e desvio padrão}\mbox{}\par
+	
+	Os valores de RTT médio do ping e seu desvio padrão foram obtidos
 	a partir das amostras do arquivo \texttt{ping.txt},
 	utilizando o programa \texttt{plot\_cwnd.py}.
 	
@@ -254,8 +266,11 @@
 		\end{tabular}
 	\end{center}
 	
-	Considerando pacotes de 1500 bytes, a taxa de serviço
-	do enlace de gargalo, em pacotes por segundo, é:
+	\paragraph*{Relação entre RTT e ocupação da fila}\mbox{}\par
+	
+	Considerando pacotes de 1500 bytes e capacidade do
+	enlace de gargalo de $1{,}5$ Mb/s, a taxa de serviço
+	da fila do gargalo, em pacotes por segundo, é:
 	
 	\[
 	\mu=\frac{R}{L}
@@ -267,36 +282,44 @@
 	tempo de espera na fila:
 	
 	\[
-	W\approx\frac{N_q}{\mu}
+	W=N_q\frac{L}{R}
+	=\frac{N_q}{R/L}
 	\]
 	
-	Desprezando os demais atrasos para obter uma
-	aproximação, temos:
+	Como $\mu=R/L$, temos:
+	
+	\[
+	W=\frac{N_q}{\mu}
+	\]
+	
+	Desprezando os demais atrasos, temos:
 	
 	\[
 	RTT\approx RTT_{\text{prop}}+W
 	\]
 	
-	\[
-	\boxed{RTT\approx0{,}020+\frac{N_q}{125}
-		\quad\text{(s)}}
-	\]
+	Quando a fila está cheia, $N_q=q$. Assim, podemos
+	estimar o RTT máximo:
 	
-	Quando a fila está cheia, $N_q=q$. Assim:
+	\[
+	RTT_{\max}\approx RTT_{\text{prop}}+\frac{q}{\mu}
+	\]
 	
 	\textbf{Buffer de 100 pacotes:}
 	
 	\[
-	RTT\approx0{,}020+\frac{100}{125}
+	RTT_{\max}\approx0{,}020+\frac{100}{125}
 	=0{,}820\;\text{s}=820\;\text{ms}
 	\]
 	
 	\textbf{Buffer de 20 pacotes:}
 	
 	\[
-	RTT\approx0{,}020+\frac{20}{125}
+	RTT_{\max}\approx0{,}020+\frac{20}{125}
 	=0{,}180\;\text{s}=180\;\text{ms}
 	\]
+	
+	\paragraph*{Comparação entre teoria e experimento}\mbox{}\par
 	
 	\begin{center}
 		\renewcommand{\arraystretch}{1.2}
@@ -305,19 +328,68 @@
 			Medida (ms) & $q=20$ & $q=100$ \\
 			\hline
 			RTT teórico com fila cheia & 180 & 820 \\
-			Pico observado (aproximado) & 175 & 800 \\
+			RTT máximo observado & 174 & 803 \\
 			\hline
 		\end{tabular}
 	\end{center}
 	
-	Os picos observados são próximos
-	dos valores teóricos. O ping realiza medições a cada
-	100 ms e pode não registrar exatamente o instante em
-	que a fila está cheia.
+	Os valores experimentais ficaram próximos dos valores
+	teóricos, apresentando diferenças de 6 ms e 17 ms
+	para os buffers de 20 e 100 pacotes, respectivamente.
 	
-	Os resultados são compatíveis com a relação entre RTT
-	e ocupação da fila: quanto maior a quantidade de
-	pacotes esperando, maior tende a ser o RTT.
+	Uma possível explicação para essas diferenças é que
+	o ping é enviado a cada 100 ms e, portanto, pode não
+	registrar o instante em que a fila está completamente
+	cheia.
+	
+	Apesar dessas diferenças, os resultados experimentais
+	são compatíveis com a relação entre RTT e ocupação da
+	fila: quanto maior a quantidade de dados acumulados
+	na fila, maior o tempo de espera e, consequentemente,
+	o RTT.
+	
+	\paragraph*{Verificação da influência dos pacotes do ping}\mbox{}\par
+	
+	Outra hipótese para a diferença entre os valores
+	teóricos e experimentais é a presença de pacotes do
+	ping na fila do gargalo. No cálculo teórico, consideramos
+	todos os pacotes com 1500 bytes, de modo que uma fila
+	cheia de 20 pacotes conteria:
+	
+	\[
+	20\times1500=30000\;\text{bytes}
+	\]
+	
+	Como os pacotes do ping são menores que os pacotes
+	de dados do TCP, a fila cheia pode conter menos bytes
+	e, assim, apresentar um menor atraso de fila.
+	
+	Para investigar essa hipótese, repetimos o experimento
+	com buffer de 20 pacotes, retirando apenas o ping.
+	Utilizamos o Notebook \texttt{questao\_2\_2.ipynb}
+	para selecionar as amostras em que a fila estava cheia
+	e calcular a quantidade média de bytes acumulados.
+	
+	\begin{center}
+		\renewcommand{\arraystretch}{1.2}
+		\begin{tabular}{l|c}
+			\hline
+			Experimento & Média de bytes na fila cheia \\
+			\hline
+			Com ping & 27743,57 \\
+			Sem ping & 30230,15 \\
+			\hline
+		\end{tabular}
+	\end{center}
+	
+	Com o ping, a fila cheia apresentou, em média,
+	menos bytes. Se considerarmos tamanhos menores de
+	pacote no cálculo teórico, obteremos um menor atraso
+	de fila e uma estimativa menor para o RTT máximo.
+	
+	O resultado reforça a hipótese de que os pacotes
+	menores do ping contribuíram para a diferença
+	observada. 
 	
 	% ==================================================
 	% QUESTÃO 2.3
@@ -354,7 +426,7 @@
 	\;\text{pacotes}
 	\]
 	
-	Os picos e vales observados correspondem ao máximo e ao mínimo da coluna
+	Os picos e vales observados a seguir correspondem ao máximo e ao mínimo da coluna
 	\texttt{cwnd\_pkts} do arquivo \texttt{flow1.csv},
 	considerando o intervalo de 50 a 180 segundos.
 	
@@ -1240,7 +1312,7 @@
 		\item 10 ms antes da primeira redução detectada;
 		\item Um RTT médio após a última redução detectada.
 	\end{itemize}
-		
+	
 	\begin{center}
 		\begin{tikzpicture}[font=\small]
 			
@@ -1394,8 +1466,220 @@
 	aumentou em vez de diminuir. Isso pode ter acontecido porque a previsão teórica
 	de 0,25 considera perdas sincronizadas.
 	
+	\newpage
+	
+	% ==================================================
+	% PARTE 5
+	% ==================================================
+	
+	\section*{Parte 5 -- Leis de escala janela $\times$ perda}
+	
+	\subsection*{Questão 5.1 -- Janela média e probabilidade de perda}
+	
+	\subsubsection*{Montagem experimental}
+	
+	Utilizamos um único fluxo TCP Reno, com RTT de propagação
+	de 100 ms, capacidade do enlace de gargalo de 50 Mb/s
+	e buffer de 2000 pacotes.
+	
+	O buffer grande e a capacidade elevada foram escolhidos
+	para evitar perdas por falta de espaço na fila. As perdas
+	aleatórias foram introduzidas pelo NetEm na interface de
+	saída do switch $s_1$, com probabilidade $p$.
+	
+	Para cada uma das quatro probabilidades de perda,
+	realizamos três repetições de 200 segundos, totalizando
+	12 experimentos. O programa
+	\texttt{questao\_5\_1\_experimentos.py} executou as rodadas.
+	
+	\subsubsection*{Janelas médias experimentais}
+	
+	No Notebook \texttt{questao\_5\_1.ipynb}, calculamos a média
+	da coluna \texttt{cwnd\_pkts} de cada repetição, descartando
+	as medições dos primeiros 20 segundos. Em seguida,
+	calculamos a média das três repetições para cada $p$.
+	
+	Na tabela, as janelas estão expressas em pacotes. A coluna
+	Mathis contém a previsão teórica, e a última coluna
+	mostra a diferença percentual em relação a essa previsão.
+	
+	\begin{center}
+		\small
+		\renewcommand{\arraystretch}{1.25}
+		\begin{tabular}{c|ccc|c|c|c}
+			\hline
+			$p$ & Rep. 1 & Rep. 2 & Rep. 3 & Média & Mathis & Dif. (\%) \\
+			\hline
+			0,0002 & 89,86 & 85,62 & 83,41 & 86,30 & 86,27 & $+0,03$ \\
+			0,001  & 40,18 & 40,16 & 41,34 & 40,56 & 38,58 & $+5,13$ \\
+			0,005  & 17,28 & 18,99 & 17,15 & 17,81 & 17,25 & $+3,22$ \\
+			0,02   & 8,59  & 8,08  & 8,84  & 8,50  & 8,63  & $-1,42$ \\
+			\hline
+		\end{tabular}
+	\end{center}
+	
+	\subsubsection*{Ajuste da reta e cálculo de $\hat{\alpha}$}
+	
+	Calculamos os logaritmos naturais de $p$ e das janelas
+	médias e ajustamos uma reta aos quatro pontos
+	experimentais usando regressão linear:
+	
+	\[
+	\ln\overline{w}=-0{,}5036\ln p+0{,}1935
+	\]
+	
+	Como o coeficiente angular é $a=-0{,}5036$, obtivemos:
+	
+	\[
+	\boxed{\hat{\alpha}=-\frac{1}{a}\approx1{,}9857}
+	\]
+	
+	\subsubsection*{Intervalo de confiança de 95\%}
+	
+	Para calcular o intervalo de confiança, ajustamos três
+	retas adicionais. A primeira utilizou os dados da
+	repetição 1 de cada probabilidade, a segunda os da
+	repetição 2, e a terceira os da repetição 3.
+	
+	Obtivemos os valores de $\hat{\alpha}$ de
+	$1{,}9560$, $1{,}9746$ e $2{,}0264$.
+	
+	Calculamos a média e o desvio padrão dos três valores
+	de $\hat{\alpha}$ obtidos. A partir desses resultados,
+	calculamos o intervalo de confiança de 95\% utilizando
+	a distribuição $t$ de Student:
+	
+	\[
+	IC_{95\%}=\overline{\alpha}\pm4{,}303\frac{s}{\sqrt{3}}
+	\]
+	
+	\[
+	\boxed{IC_{95\%}=[1{,}8950;\,2{,}0763]}
+	\]
+	
+	O alfa médio foi 1,9857, igual ao resultado da reta
+	principal até quatro casas decimais. Como o valor teórico
+	de 2 está dentro do intervalo, o resultado é compatível
+	com a previsão para o TCP Reno.
+	
+	\subsubsection*{Comparação com a lei de Mathis}
+	
+	\begin{center}
+		\includegraphics[width=0.95\textwidth]
+		{../ig_starter/dados/p5/p5-scaling.png}
+		
+		{\small Janelas médias experimentais em escala log-log,
+			reta ajustada e reta teórica de Mathis. As barras
+			de erro representam um desvio padrão entre as três
+			repetições, transformado para a escala logarítmica.}
+	\end{center}
+	
+	Observamos que, conforme a probabilidade de perda aumenta,
+	a janela média diminui. Por exemplo, para $p=0{,}0002$
+	obtivemos 86,30 pacotes, enquanto para $p=0{,}02$
+	obtivemos 8,50 pacotes.
+	
+	A reta ajustada ficou próxima da reta teórica de Mathis,
+	que possui coeficiente angular igual a $-0{,}5$ na escala
+	logarítmica. A maior diferença percentual em relação à
+	janela prevista foi de 5,13\%, para $p=0{,}001$.
+	
+	As janelas médias e o expoente estimado estão, portanto,
+	próximos das previsões teóricas para o TCP Reno nas
+	condições testadas.
+	
+	\subsection*{Questão 5.2 -- Eventos de perda e duração do experimento}
+	
+	\subsubsection*{Quantidade de eventos de perda}
+	
+	No Notebook \texttt{questao\_5\_2.ipynb}, utilizamos a
+	função \texttt{detect\_backoffs} para detectar as reduções
+	das janelas, descartando os primeiros 20 segundos.
+	
+	Como uma mesma recuperação pode apresentar várias
+	reduções da janela, agrupamos as reduções próximas
+	no tempo, utilizando uma tolerância de 100 ms.
+	
+	A tabela apresenta a quantidade estimada de eventos
+	de perda em cada repetição.
+	
+	\begin{center}
+		\renewcommand{\arraystretch}{1.3}
+		\begin{tabular}{c|ccc|c}
+			\hline
+			$p$ & Rep. 1 & Rep. 2 & Rep. 3 & Total \\
+			\hline
+			0,0002 & 31  & 34  & 33  & 98  \\
+			0,001  & 72  & 71  & 67  & 210 \\
+			0,005  & 146 & 135 & 144 & 425 \\
+			0,02   & 233 & 248 & 234 & 715 \\
+			\hline
+		\end{tabular}
+	\end{center}
+	
+	\subsubsection*{Duração do experimento e precisão de $\hat{\alpha}$}
+	
+	Apesar de todas as rodadas terem duração de 200 segundos,
+	observamos menos eventos de perda para os menores valores
+	de $p$.
+	
+	Quando a probabilidade de perda é pequena, observamos
+	menos dentes de serra durante o experimento. Nesse caso,
+	aumentar a duração é especialmente importante para obter
+	uma janela média mais representativa.
+	
+	Experimentos mais longos poderiam melhorar a precisão
+	de $\hat{\alpha}$ e reduzir a largura do intervalo
+	de confiança, mas aumentariam o tempo necessário para
+	realizar os experimentos.
+	
+	Mesmo com rodadas de 200 segundos, obtivemos
+	$\hat{\alpha}=1{,}9857$, próximo do valor teórico de 2.
+	
+	\subsubsection*{Comparação com o simulador}
+	
+	O programa \texttt{simula\_aimd.py} utiliza $2\times10^5$
+	RTTs para cada valor de $p$.
+	
+	Considerando o RTT de propagação do nosso experimento:
+	
+	\[
+	RTT=100\text{ ms}=0{,}1\text{ s}
+	\]
+	
+	A duração equivalente seria aproximadamente:
+	
+	\[
+	T=200\,000\times0{,}1=20\,000\text{ s}
+	\]
+	
+	\[
+	\boxed{T\approx5\text{ horas e }33\text{ minutos}}
+	\]
+	
+	Portanto, seriam necessárias aproximadamente 5 horas
+	e 33 minutos por valor de $p$ para atingir a quantidade
+	de RTTs utilizada pelo simulador, considerando o
+	RTT de propagação como referência.
+	
+	\newpage
+	
+	\subsection*{Contribuição das integrantes}
+	
+	Realizamos todas as etapas do trabalho juntas,
+	sem divisão de tarefas. Ambas participamos dos
+	experimentos, da análise dos resultados e da
+	elaboração do relatório e dos códigos.
+	
+	\subsection*{Uso de inteligência artificial}
+	
+	Utilizamos ferramenta de IA para auxiliar
+	na elaboração dos códigos, na análise dos resultados
+	e na escrita do relatório.
+	
+	\subsection*{Material de referência}
+	
+	Utilizamos como referência o material fornecido pelo
+	professor.
+	
 \end{document}
-
-
-
-
