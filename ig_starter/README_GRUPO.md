@@ -77,30 +77,6 @@ python3 plot_cwnd.py dados/p2/q3 -o dados/p2/q3/p2-q3.png
 python3 plot_cwnd_zoom.py dados/p2/q3 -o dados/p2/q3/p2-q3-zoom.png
 ```
 
-Cálculo da vazão a partir dos dados do iperf3:
-
-```bash
-python3 - <<'PY'
-import json
-for q in (100, 20, 3):
-    with open(f'dados/p2/q{q}/iperf_flow1.json') as f:
-        d = json.load(f)
-    print(q, d['end']['sum_received']['bits_per_second']/10**6, 'Mb/s')
-PY
-```
-
-## Parte 3 — Injustiça e ineficiência
-
-### 3.1 — Verificação dos cálculos
-
-```bash
-python3 questao_3_1.py
-```
-
-### 3.2 — Redução da injustiça por ciclo
-
-Demonstração feita no relatório, sem comando separado confirmado.
-
 ## Parte 4 — Dois fluxos Reno
 
 ### 4.1 — Experimento e gráfico das janelas
@@ -110,7 +86,6 @@ sudo python3 dumbbell.py --n 2 --cc reno --rtt-ms 40 --bw 10 --buffer 100 --stag
 python3 plot_cwnd.py dados/p4/reno-n2-B100/rep1 -o dados/p4/reno-n2-B100/rep1/p4-cwnd-reno-n2-B100.png
 python3 plot_cwnd_4_1.py
 ```
-
 O último comando gera a versão com marcações, substituindo a figura original.
 
 ### 4.2 — Decomposição pitagórica
