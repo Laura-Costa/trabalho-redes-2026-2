@@ -49,3 +49,9 @@ sudo python3 dumbbell.py --n 1 --cc reno --rtt-ms 100 --bw 50 --buffer 2000 --lo
 ```
 
 Para executar a Parte 5 com proteção contra sobrescrita dos dados existentes, utilize `sudo ./run_p5.sh`.
+
+## Licenças
+
+- Código: MIT.
+- Dados experimentais: CC BY 4.0.
+  Consulte o arquivo `dados/LICENSE.md`.
