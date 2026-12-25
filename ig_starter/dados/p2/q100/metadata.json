@@ -1,4 +1,5 @@
 {
+  "topologia": "haltere",
   "args": {
     "n": 1,
     "cc": "reno",

@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.27 (MiKTeX 25.4) (preloaded format=pdflatex 2026.7.11)  23 DEC 2026 07:08
+This is pdfTeX, Version 3.141592653-2.6-1.40.27 (MiKTeX 25.4) (preloaded format=pdflatex 2026.7.11)  25 DEC 2026 13:35
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -629,24 +629,24 @@ Package babel Info: 'brazil' activates 'portuges' shorthands.
 )
 \openout1 = `relatorio_redes.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 12.
-LaTeX Font Info:    ... okay on input line 12.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 12.
-LaTeX Font Info:    ... okay on input line 12.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 12.
-LaTeX Font Info:    ... okay on input line 12.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 12.
-LaTeX Font Info:    ... okay on input line 12.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 12.
-LaTeX Font Info:    ... okay on input line 12.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 12.
-LaTeX Font Info:    ... okay on input line 12.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 12.
-LaTeX Font Info:    ... okay on input line 12.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 12.
-LaTeX Font Info:    ... okay on input line 12.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 12.
-LaTeX Font Info:    ... okay on input line 12.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 13.
+LaTeX Font Info:    ... okay on input line 13.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 13.
+LaTeX Font Info:    ... okay on input line 13.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 13.
+LaTeX Font Info:    ... okay on input line 13.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 13.
+LaTeX Font Info:    ... okay on input line 13.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 13.
+LaTeX Font Info:    ... okay on input line 13.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 13.
+LaTeX Font Info:    ... okay on input line 13.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 13.
+LaTeX Font Info:    ... okay on input line 13.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 13.
+LaTeX Font Info:    ... okay on input line 13.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 13.
+LaTeX Font Info:    ... okay on input line 13.
 
 *geometry* driver: auto-detecting
 *geometry* detected driver: pdftex
@@ -703,7 +703,7 @@ Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
 (/home/lh/.miktex/texmfs/install/tex/latex/00miktex/epstopdf-sys.cfg
 File: epstopdf-sys.cfg 2021/03/18 v2.0 Configuration of epstopdf for MiKTeX
 ))
-Package hyperref Info: Link coloring OFF on input line 12.
+Package hyperref Info: Link coloring OFF on input line 13.
 
 (relatorio_redes.out) (relatorio_redes.out)
 \@outlinefile=\write4
@@ -712,7 +712,7 @@ Package hyperref Info: Link coloring OFF on input line 12.
  [1
 
 {/home/lh/.miktex/texmfs/data/fonts/map/pdftex/pdftex.map}]
-Overfull \hbox (14.74109pt too wide) in paragraph at lines 61--64
+Overfull \hbox (14.74109pt too wide) in paragraph at lines 62--65
 []\T1/cmr/m/n/12 Foram carregados os módulos \T1/cmtt/m/n/12 sch_netem \T1/cmr/
 m/n/12 e \T1/cmtt/m/n/12 sch_red \T1/cmr/m/n/12 do Linux para permitir a config
 uração
@@ -723,107 +723,148 @@ pdfTeX warning (ext4): destination with the same identifier (name{page.1}) has
 been already used, duplicate ignored
 <to be read again> 
                    \relax 
-l.69 	\newpage
+l.70 	\newpage
                [1]
 <../ig_starter/dados/p2/q100/p2-q100.png, id=23, 650.43pt x 592.614pt>
 File: ../ig_starter/dados/p2/q100/p2-q100.png Graphic file (type png)
 <use ../ig_starter/dados/p2/q100/p2-q100.png>
 Package pdftex.def Info: ../ig_starter/dados/p2/q100/p2-q100.png  used on input
- line 86.
+ line 87.
 (pdftex.def)             Requested size: 455.24411pt x 414.7908pt.
 <../ig_starter/dados/p2/q20/p2-q20.png, id=25, 650.43pt x 592.614pt>
 File: ../ig_starter/dados/p2/q20/p2-q20.png Graphic file (type png)
 <use ../ig_starter/dados/p2/q20/p2-q20.png>
 Package pdftex.def Info: ../ig_starter/dados/p2/q20/p2-q20.png  used on input l
-ine 111.
+ine 112.
 (pdftex.def)             Requested size: 455.24411pt x 414.7908pt.
  [2 <../ig_starter/dados/p2/q100/p2-q100.png>]
-Overfull \hbox (5.57115pt too wide) in paragraph at lines 131--135
+Overfull \hbox (5.57115pt too wide) in paragraph at lines 132--136
 []\T1/cmr/m/n/12 A janela precisa crescer menos até ocorrer uma perda, pois há 
 menos espaço disponível
  []
 
 [3 <../ig_starter/dados/p2/q20/p2-q20.png>]
 LaTeX Font Info:    Font shape `T1/cmtt/bx/n' in size <12> not available
-(Font)              Font shape `T1/cmtt/m/n' tried instead on input line 200.
+(Font)              Font shape `T1/cmtt/m/n' tried instead on input line 201.
  [4]
-Overfull \hbox (2.76747pt too wide) in paragraph at lines 336--339
+Overfull \hbox (2.76747pt too wide) in paragraph at lines 337--340
 []\T1/cmr/m/n/12 Os valores experimentais ficaram próximos dos valores teóricos
 , apresentando diferenças
  []
 
 [5]
-Overfull \hbox (18.82214pt too wide) in paragraph at lines 409--412
-[]\T1/cmr/m/n/12 Quando a fila está cheia, espera-se que a janela de congestion
-amento seja aproximadamente
+Overfull \hbox (2.0659pt too wide) in paragraph at lines 368--373
+\T1/cmr/m/n/12 retirando apenas o ping. Utilizamos o Notebook \T1/cmtt/m/n/12 q
+uestao_2_2_ping.ipynb \T1/cmr/m/n/12 para selecionar
+ []
+
+
+Overfull \hbox (7.9611pt too wide) in paragraph at lines 403--406
+[]\T1/cmr/m/n/12 O produto banda-atraso ($\OML/cmm/m/it/12 BDP$\T1/cmr/m/n/12 )
+ representa a quantidade de dados em trânsito necessária
  []
 
 [6]
-Overfull \hbox (19.50514pt too wide) in paragraph at lines 454--457
-[]\T1/cmr/m/n/12 Entretanto, isso não explica completamente a diferença observa
-da, pois o pico experimental
+Overfull \hbox (10.85478pt too wide) in paragraph at lines 491--495
+[]\T1/cmr/m/n/12 A perda ocorre quando um pacote chega à fila e não encontra es
+paço para ser armazenado.
  []
 
+[7] [8]
+<../ig_starter/dados/p2/q3/p2-q3-zoom-abaixo-bdp.png, id=88, 607.7907pt x 282.3
+348pt>
+File: ../ig_starter/dados/p2/q3/p2-q3-zoom-abaixo-bdp.png Graphic file (type pn
+g)
+<use ../ig_starter/dados/p2/q3/p2-q3-zoom-abaixo-bdp.png>
+Package pdftex.def Info: ../ig_starter/dados/p2/q3/p2-q3-zoom-abaixo-bdp.png  u
+sed on input line 653.
+(pdftex.def)             Requested size: 455.24411pt x 211.47484pt.
+ [9 <../ig_starter/dados/p2/q3/p2-q3-zoom-abaixo-bdp.png>] [10] [11]
+[12] [13] [14]
+<../ig_starter/dados/p4/reno-n2-B100/rep1/p4-cwnd-reno-n2-B100-marcado.png, id=
+129, 859.2903pt x 356.7729pt>
+File: ../ig_starter/dados/p4/reno-n2-B100/rep1/p4-cwnd-reno-n2-B100-marcado.png
+ Graphic file (type png)
+<use ../ig_starter/dados/p4/reno-n2-B100/rep1/p4-cwnd-reno-n2-B100-marcado.png>
 
-Overfull \hbox (24.204pt too wide) in paragraph at lines 527--532
-[]\T1/cmr/m/n/12 As vazões médias de dados recebidos foram obtidas a partir dos
- arquivos \T1/cmtt/m/n/12 iperf_flow1.json
- []
-
-
-Overfull \hbox (22.21571pt too wide) in paragraph at lines 527--532
-\T1/cmr/m/n/12 de cada experimento, utilizando o campo \T1/cmtt/m/n/12 end.sum_
-received.bits_per_second \T1/cmr/m/n/12 e convertendo
- []
-
-[7]
-<../ig_starter/dados/p2/q3/p2-q3-zoom.png, id=77, 650.43pt x 592.614pt>
-File: ../ig_starter/dados/p2/q3/p2-q3-zoom.png Graphic file (type png)
-<use ../ig_starter/dados/p2/q3/p2-q3-zoom.png>
-Package pdftex.def Info: ../ig_starter/dados/p2/q3/p2-q3-zoom.png  used on inpu
-t line 553.
-(pdftex.def)             Requested size: 455.24411pt x 414.7908pt.
- [8 <../ig_starter/dados/p2/q3/p2-q3-zoom.png>] [9] [10] [11] [12] [13]
-<../ig_starter/dados/p4/reno-n2-B100/rep1/p4-cwnd-reno-n2-B100.png, id=119, 650
-.43pt x 303.534pt>
-File: ../ig_starter/dados/p4/reno-n2-B100/rep1/p4-cwnd-reno-n2-B100.png Graphic
- file (type png)
-<use ../ig_starter/dados/p4/reno-n2-B100/rep1/p4-cwnd-reno-n2-B100.png>
 Package pdftex.def Info: ../ig_starter/dados/p4/reno-n2-B100/rep1/p4-cwnd-reno-
-n2-B100.png  used on input line 1076.
-(pdftex.def)             Requested size: 455.24411pt x 212.45381pt.
-
-[14]
-Overfull \hbox (7.78853pt too wide) in paragraph at lines 1096--1098
+n2-B100-marcado.png  used on input line 1275.
+(pdftex.def)             Requested size: 455.24411pt x 189.01251pt.
+ [15]
+Overfull \hbox (7.78853pt too wide) in paragraph at lines 1296--1298
 []\T1/cmr/m/n/12 As quedas das janelas de congestionamento permitem identificar
  visualmente os possíveis
  []
 
-[15 <../ig_starter/dados/p4/reno-n2-B100/rep1/p4-cwnd-reno-n2-B100.png>]
-<../ig_starter/dados/p4/reno-n2-B100/rep1/p4-decomp-reno-n2-B100.png, id=139, 8
-67.24pt x 650.43pt>
-File: ../ig_starter/dados/p4/reno-n2-B100/rep1/p4-decomp-reno-n2-B100.png Graph
-ic file (type png)
-<use ../ig_starter/dados/p4/reno-n2-B100/rep1/p4-decomp-reno-n2-B100.png>
+[16 <../ig_starter/dados/p4/reno-n2-B100/rep1/p4-cwnd-reno-n2-B100-marcado.png>
+]
+<../ig_starter/dados/p4/reno-n2-B100/rep1/p4-decomp-reno-n2-B100-marcado.png, i
+d=148, 858.5676pt x 642.4803pt>
+File: ../ig_starter/dados/p4/reno-n2-B100/rep1/p4-decomp-reno-n2-B100-marcado.p
+ng Graphic file (type png)
+<use ../ig_starter/dados/p4/reno-n2-B100/rep1/p4-decomp-reno-n2-B100-marcado.pn
+g>
 Package pdftex.def Info: ../ig_starter/dados/p4/reno-n2-B100/rep1/p4-decomp-ren
-o-n2-B100.png  used on input line 1169.
-(pdftex.def)             Requested size: 455.24411pt x 341.43124pt.
+o-n2-B100-marcado.png  used on input line 1370.
+(pdftex.def)             Requested size: 455.24411pt x 340.65999pt.
+ [17 <../ig_starter/dados/p4/reno-n2-B100/rep1/p4-decomp-reno-n2-B100-marcado.p
+ng>] [18]
+Overfull \hbox (12.36101pt too wide) in paragraph at lines 1532--1535
+[]\T1/cmr/m/n/12 Utilizando o Notebook \T1/cmtt/m/n/12 questao_4_3.ipynb\T1/cmr
+/m/n/12 , comparamos esses instantes com as reduções
+ []
 
-[16 <../ig_starter/dados/p4/reno-n2-B100/rep1/p4-decomp-reno-n2-B100.png>]
-[17] [18] [19] [20]
-<../ig_starter/dados/p5/p5-scaling.png, id=175, 555.0336pt x 378.4539pt>
+
+Overfull \hbox (0.25296pt too wide) in paragraph at lines 1549--1552
+[]\T1/cmr/m/n/12 Das três reduções identificadas visualmente, apenas a de aprox
+imadamente 29 segundos
+ []
+
+[19]
+Overfull \hbox (20.12593pt too wide) in paragraph at lines 1618--1622
+[]\T1/cmr/m/n/12 A tabela abaixo apresenta alguns dos resultados obtidos no Not
+ebook \T1/cmtt/m/n/12 questao_4_3.ipynb\T1/cmr/m/n/12 ,
+ []
+
+[20] [21]
+Overfull \hbox (0.77498pt too wide) in paragraph at lines 1748--1752
+[]\T1/cmr/m/n/12 Entretanto, para calcular a razão média e compará-la com a pre
+visão teórica, utilizamos
+ []
+
+
+Overfull \hbox (3.41612pt too wide) in paragraph at lines 1748--1752
+\T1/cmr/m/n/12 apenas as 20 razões correspondentes aos ciclos que começaram com
+ reduções aparentemente
+ []
+
+[22] [23]
+<../ig_starter/dados/p5/p5-scaling.png, id=199, 555.0336pt x 378.4539pt>
 File: ../ig_starter/dados/p5/p5-scaling.png Graphic file (type png)
 <use ../ig_starter/dados/p5/p5-scaling.png>
 Package pdftex.def Info: ../ig_starter/dados/p5/p5-scaling.png  used on input l
-ine 1569.
+ine 1960.
 (pdftex.def)             Requested size: 432.48051pt x 294.8868pt.
- [21 <../ig_starter/dados/p5/p5-scaling.png>] [22]
-Overfull \hbox (3.20306pt too wide) in paragraph at lines 1669--1673
+ [24 <../ig_starter/dados/p5/p5-scaling.png>]
+Overfull \hbox (0.22227pt too wide) in paragraph at lines 2024--2027
+[]\T1/cmr/m/n/12 Como uma mesma diminuição multiplicativa pode apresentar vária
+s reduções da janela,
+ []
+
+[25]
+<../ig_starter/dados/p5/p5-dentes-serra.png, id=216, 862.422pt x 425.9112pt>
+File: ../ig_starter/dados/p5/p5-dentes-serra.png Graphic file (type png)
+<use ../ig_starter/dados/p5/p5-dentes-serra.png>
+Package pdftex.def Info: ../ig_starter/dados/p5/p5-dentes-serra.png  used on in
+put line 2061.
+(pdftex.def)             Requested size: 455.24411pt x 224.822pt.
+ [26 <../ig_starter/dados/p5/p5-dentes-serra.png>] [27]
+Overfull \hbox (3.20306pt too wide) in paragraph at lines 2127--2131
 \T1/cmr/m/n/12 Realizamos todas as etapas do trabalho juntas, sem divisão de ta
 refas. Ambas participamos
  []
 
-[23] (relatorio_redes.aux)
+[28] (relatorio_redes.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2025-11-06>
@@ -832,43 +873,44 @@ Package rerunfilecheck Info: File `relatorio_redes.out' has not changed.
 (rerunfilecheck)             Checksum: D41D8CD98F00B204E9800998ECF8427E;0.
  ) 
 Here is how much of TeX's memory you used:
- 21615 strings out of 469808
- 400609 string characters out of 5470651
- 805045 words of memory out of 5000000
- 49829 multiletter control sequences out of 15000+600000
- 647462 words of font info for 88 fonts, out of 8000000 for 9000
+ 21713 strings out of 469808
+ 402584 string characters out of 5470651
+ 805155 words of memory out of 5000000
+ 49917 multiletter control sequences out of 15000+600000
+ 645377 words of font info for 80 fonts, out of 8000000 for 9000
  0 hyphenation exceptions out of 8191
- 84i,17n,104p,436b,720s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 84i,17n,104p,436b,721s stack positions out of 10000i,1000n,20000p,200000b,200000s
  </home/lh/.miktex/texmfs/data/fonts/pk/ljfour/jknappen/ec/dpi600/ectt1095.pk
 > </home/lh/.miktex/texmfs/data/fonts/pk/ljfour/jknappen/ec/dpi600/ecrm1000.pk>
  </home/lh/.miktex/texmfs/data/fonts/pk/ljfour/jknappen/ec/dpi600/ectt1000.pk> 
 </home/lh/.miktex/texmfs/data/fonts/pk/ljfour/jknappen/ec/dpi600/ecrm0600.pk> <
-/home/lh/.miktex/texmfs/data/fonts/pk/ljfour/jknappen/ec/dpi600/ecrm0800.pk> </
-home/lh/.miktex/texmfs/data/fonts/pk/ljfour/jknappen/ec/dpi600/ectt0800.pk> </h
-ome/lh/.miktex/texmfs/data/fonts/pk/ljfour/jknappen/ec/dpi600/ecrm1095.pk> </ho
-me/lh/.miktex/texmfs/data/fonts/pk/ljfour/jknappen/ec/dpi600/ecbx1200.pk> </hom
-e/lh/.miktex/texmfs/data/fonts/pk/ljfour/jknappen/ec/dpi600/ecbx1440.pk> </home
-/lh/.miktex/texmfs/data/fonts/pk/ljfour/jknappen/ec/dpi600/tcrm1200.pk> </home/
-lh/.miktex/texmfs/data/fonts/pk/ljfour/jknappen/ec/dpi600/ectt1200.pk> </home/l
-h/.miktex/texmfs/data/fonts/pk/ljfour/jknappen/ec/dpi600/ecrm1200.pk> </home/lh
-/.miktex/texmfs/data/fonts/pk/ljfour/jknappen/ec/dpi600/ecbx2074.pk> </home/lh/
-.miktex/texmfs/data/fonts/pk/ljfour/jknappen/ec/dpi600/ecrm1440.pk> </home/lh/.
-miktex/texmfs/data/fonts/pk/ljfour/jknappen/ec/dpi600/ecrm1728.pk> </home/lh/.m
-iktex/texmfs/data/fonts/pk/ljfour/jknappen/ec/dpi600/ecbx1728.pk></home/lh/.mik
-tex/texmfs/install/fonts/type1/public/amsfonts/cm/cmex10.pfb></home/lh/.miktex/
-texmfs/install/fonts/type1/public/amsfonts/cm/cmmi10.pfb></home/lh/.miktex/texm
-fs/install/fonts/type1/public/amsfonts/cm/cmmi12.pfb></home/lh/.miktex/texmfs/i
-nstall/fonts/type1/public/amsfonts/cm/cmmi6.pfb></home/lh/.miktex/texmfs/instal
-l/fonts/type1/public/amsfonts/cm/cmmi8.pfb></home/lh/.miktex/texmfs/install/fon
-ts/type1/public/amsfonts/cm/cmmib10.pfb></home/lh/.miktex/texmfs/install/fonts/
-type1/public/amsfonts/cm/cmr10.pfb></home/lh/.miktex/texmfs/install/fonts/type1
-/public/amsfonts/cm/cmr12.pfb></home/lh/.miktex/texmfs/install/fonts/type1/publ
-ic/amsfonts/cm/cmr8.pfb></home/lh/.miktex/texmfs/install/fonts/type1/public/ams
-fonts/cm/cmsy10.pfb></home/lh/.miktex/texmfs/install/fonts/type1/public/amsfont
-s/cm/cmsy8.pfb>
-Output written on relatorio_redes.pdf (24 pages, 1741655 bytes).
+/home/lh/.miktex/texmfs/data/fonts/pk/ljfour/jknappen/ec/dpi600/ecti1200.pk> </
+home/lh/.miktex/texmfs/data/fonts/pk/ljfour/jknappen/ec/dpi600/ecrm0800.pk> </h
+ome/lh/.miktex/texmfs/data/fonts/pk/ljfour/jknappen/ec/dpi600/ectt0800.pk> </ho
+me/lh/.miktex/texmfs/data/fonts/pk/ljfour/jknappen/ec/dpi600/ecrm1095.pk> </hom
+e/lh/.miktex/texmfs/data/fonts/pk/ljfour/jknappen/ec/dpi600/ecbx1200.pk> </home
+/lh/.miktex/texmfs/data/fonts/pk/ljfour/jknappen/ec/dpi600/ecbx1440.pk> </home/
+lh/.miktex/texmfs/data/fonts/pk/ljfour/jknappen/ec/dpi600/tcrm1200.pk> </home/l
+h/.miktex/texmfs/data/fonts/pk/ljfour/jknappen/ec/dpi600/ectt1200.pk> </home/lh
+/.miktex/texmfs/data/fonts/pk/ljfour/jknappen/ec/dpi600/ecrm1200.pk> </home/lh/
+.miktex/texmfs/data/fonts/pk/ljfour/jknappen/ec/dpi600/ecbx2074.pk> </home/lh/.
+miktex/texmfs/data/fonts/pk/ljfour/jknappen/ec/dpi600/ecrm1440.pk> </home/lh/.m
+iktex/texmfs/data/fonts/pk/ljfour/jknappen/ec/dpi600/ecrm1728.pk> </home/lh/.mi
+ktex/texmfs/data/fonts/pk/ljfour/jknappen/ec/dpi600/ecbx1728.pk></home/lh/.mikt
+ex/texmfs/install/fonts/type1/public/amsfonts/cm/cmex10.pfb></home/lh/.miktex/t
+exmfs/install/fonts/type1/public/amsfonts/cm/cmmi10.pfb></home/lh/.miktex/texmf
+s/install/fonts/type1/public/amsfonts/cm/cmmi12.pfb></home/lh/.miktex/texmfs/in
+stall/fonts/type1/public/amsfonts/cm/cmmi6.pfb></home/lh/.miktex/texmfs/install
+/fonts/type1/public/amsfonts/cm/cmmi8.pfb></home/lh/.miktex/texmfs/install/font
+s/type1/public/amsfonts/cm/cmr10.pfb></home/lh/.miktex/texmfs/install/fonts/typ
+e1/public/amsfonts/cm/cmr12.pfb></home/lh/.miktex/texmfs/install/fonts/type1/pu
+blic/amsfonts/cm/cmr6.pfb></home/lh/.miktex/texmfs/install/fonts/type1/public/a
+msfonts/cm/cmr8.pfb></home/lh/.miktex/texmfs/install/fonts/type1/public/amsfont
+s/cm/cmsy10.pfb></home/lh/.miktex/texmfs/install/fonts/type1/public/amsfonts/cm
+/cmsy8.pfb>
+Output written on relatorio_redes.pdf (29 pages, 2220195 bytes).
 PDF statistics:
- 776 PDF objects out of 1000 (max. 8388607)
- 73 named destinations out of 1000 (max. 500000)
- 43 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 837 PDF objects out of 1000 (max. 8388607)
+ 91 named destinations out of 1000 (max. 500000)
+ 48 words of extra memory for PDF output out of 10000 (max. 10000000)
 

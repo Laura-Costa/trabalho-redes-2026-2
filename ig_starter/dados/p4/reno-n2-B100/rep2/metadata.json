@@ -1,4 +1,6 @@
 {
+  "topologia": "haltere",
+  "repeticao": 2,
   "args": {
     "n": 2,
     "cc": "reno",

@@ -1,25 +1,26 @@
 #!/bin/bash
-# Varredura de exemplo da Parte 4: algoritmo x numero de fluxos x buffer x repeticao.
-# Uso: sudo ./run_p4.sh   (ajuste REPS e as listas abaixo; cada rodada leva ~3 min)
-set -e
+set -euo pipefail
 cd "$(dirname "$0")"
-REPS=${REPS:-5}
-RTT=40        # ms, igual para todos os fluxos
-BW=10         # Mb/s
-STAGGER=15    # s entre os inicios dos fluxos
-DUR=120       # s apos o inicio do ultimo fluxo
 
-for cc in reno cubic; do
-  for n in 2 3 4; do
-    for B in 20 100; do
-      for rep in $(seq 1 "$REPS"); do
-        out="dados/p4/${cc}-n${n}-B${B}/rep${rep}"
-        [ -f "$out/metadata.json" ] && continue   # retoma de onde parou
-        python3 dumbbell.py --n "$n" --cc "$cc" --rtt-ms "$RTT" --bw "$BW" \
-                --buffer "$B" --stagger "$STAGGER" --duration "$DUR" --qmon --out "$out"
-        mn -c >/dev/null 2>&1 || true
-      done
-    done
-  done
+# Três repetições com dois fluxos Reno e buffer de 100 pacotes.
+for rep in 1 2 3; do
+    pasta="dados/p4/reno-n2-B100/rep${rep}"
+
+    # Preserva rodadas existentes e avisa sobre pastas incompletas.
+    if [[ -e "$pasta" ]]; then
+        for arquivo in metadata.json flow1.csv flow2.csv iperf_flow1.json iperf_flow2.json; do
+            if [[ ! -s "$pasta/$arquivo" ]]; then
+                echo "Pasta incompleta: $pasta/$arquivo. Confira antes de repetir." >&2
+                exit 1
+            fi
+        done
+        echo "Dados existentes: $pasta"
+        continue
+    fi
+
+    echo "Repetição $rep"
+    python3 dumbbell.py --n 2 --cc reno --rtt-ms 40 --bw 10 \
+        --buffer 100 --stagger 15 --duration 150 --out "$pasta"
 done
-python3 plot_cwnd.py dados/p4/reno-n2-B100/rep1 -o p4-cwnd-reno-n2-B100.png
+
+echo "Parte 4 concluída."

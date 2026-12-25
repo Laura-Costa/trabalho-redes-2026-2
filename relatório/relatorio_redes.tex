@@ -1,3 +1,4 @@
+
 \documentclass[12pt,a4paper]{article}
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
@@ -126,7 +127,7 @@
 	\begin{itemize}
 		\item O RTT é menor, pois o buffer menor limita a
 		quantidade de pacotes acumulados na fila, reduzindo
-		o tempo de espera W, que contribui para o RTT.
+		o tempo de espera $W$, que contribui para o RTT.
 		
 		\item A janela precisa crescer menos até ocorrer
 		uma perda, pois há menos espaço disponível no
@@ -366,7 +367,7 @@
 	
 	Para investigar essa hipótese, repetimos o experimento
 	com buffer de 20 pacotes, retirando apenas o ping.
-	Utilizamos o Notebook \texttt{questao\_2\_2.ipynb}
+	Utilizamos o Notebook \texttt{questao\_2\_2\_ping.ipynb}
 	para selecionar as amostras em que a fila estava cheia
 	e calcular a quantidade média de bytes acumulados.
 	
@@ -389,7 +390,7 @@
 	
 	O resultado reforça a hipótese de que os pacotes
 	menores do ping contribuíram para a diferença
-	observada. 
+	observada entre o RTT máximo teórico e o RTT máximo experimental. 
 	
 	% ==================================================
 	% QUESTÃO 2.3
@@ -397,8 +398,11 @@
 	
 	\subsubsection*{Questão 2.3 -- Pico e vale da janela do Reno}
 	
-	O produto delay-banda (BDP) representa a quantidade
-	de dados em trânsito necessária para manter o gargalo ocupado, no modelo sem atraso de fila.
+	\paragraph*{Cálculo do pico teórico}\mbox{}\par
+	
+	O produto banda-atraso ($BDP$) representa a quantidade
+	de dados em trânsito necessária para manter o gargalo
+	ocupado, no modelo sem atraso de fila.
 	
 	\[
 	BDP=RTT_{\text{prop}}\cdot\mu
@@ -406,9 +410,10 @@
 	=2{,}5\;\text{pacotes}
 	\]
 	
-	Quando a fila está cheia, espera-se que a janela de
-	congestionamento seja aproximadamente igual ao BDP
-	somado à capacidade do buffer:
+	Quando a fila está cheia, temos aproximadamente
+	$BDP$ pacotes em trânsito, além dos $q$ pacotes
+	acumulados no buffer. Assim, esperamos que o pico
+	da janela seja:
 	
 	\[
 	cwnd_{\text{pico}}\approx BDP+q
@@ -426,9 +431,12 @@
 	\;\text{pacotes}
 	\]
 	
-	Os picos e vales observados a seguir correspondem ao máximo e ao mínimo da coluna
-	\texttt{cwnd\_pkts} do arquivo \texttt{flow1.csv},
-	considerando o intervalo de 50 a 180 segundos.
+	\paragraph*{Picos e vales experimentais}\mbox{}\par
+	
+	Os picos e vales observados a seguir correspondem
+	ao máximo e ao mínimo da coluna \texttt{cwnd\_pkts}
+	do arquivo \texttt{flow1.csv}, considerando o
+	intervalo de 50 a 180 segundos nos experimentos com ping.
 	
 	\begin{center}
 		\renewcommand{\arraystretch}{1.3}
@@ -443,22 +451,62 @@
 		\end{tabular}
 	\end{center}
 	
-	Os picos observados ficaram 0,5 pacote abaixo da previsão
-	para $q=20$ e 5,5 pacotes abaixo para $q=100$.
-	Uma possível contribuição para a diferença entre o pico
-	teórico e o experimental está na estimativa do tamanho
-	dos pacotes. Caso o tamanho considerado não inclua todos
-	os cabeçalhos, o BDP em pacotes pode ser superestimado,
-	resultando em um pico teórico maior.
+	Os picos observados ficaram 0,5 pacote abaixo da
+	previsão para $q=20$ e 5,5 pacotes abaixo para $q=100$.
 	
-	Entretanto, isso não explica completamente a diferença
-	observada, pois o pico experimental de 97 pacotes foi
-	inferior à própria capacidade do buffer de 100 pacotes. 
+	\paragraph*{Verificação da influência dos pacotes do ping}\mbox{}\par
 	
-	No TCP Reno, espera-se uma redução multiplicativa
-	da janela pela metade em uma perda detectada por
-	ACKs duplicados. Assim, a razão entre o pico e o vale
+	Uma possível explicação para essas diferenças é a
+	presença dos pacotes do ping na fila do gargalo.
+	Esses pacotes ocupam espaço no buffer, mas não fazem
+	parte da janela de congestionamento do TCP. Assim,
+	a fila pode ficar cheia e ocorrer uma perda com uma
+	janela TCP menor que a prevista.
+	
+	Para investigar essa hipótese, repetimos os experimentos
+	com buffers de 20 e 100 pacotes, retirando apenas o ping.
+	Utilizamos o Notebook \texttt{questao\_2\_3\_ping.ipynb}
+	para calcular os picos das janelas no mesmo intervalo
+	de 50 a 180 segundos.
+	
+	\begin{center}
+		\renewcommand{\arraystretch}{1.3}
+		\begin{tabular}{l|c|c}
+			\hline
+			Pico da janela (pacotes) & $q=20$ & $q=100$ \\
+			\hline
+			Teórico & 22,5 & 102,5 \\
+			Experimental com ping & 22 & 97 \\
+			Experimental sem ping & 24 & 104 \\
+			\hline
+		\end{tabular}
+	\end{center}
+	
+	Sem o ping, os picos ficaram ligeiramente acima dos
+	valores teóricos. Isso é compatível com o modelo,
+	pois $BDP+q$ representa uma estimativa da janela
+	quando a fila está cheia, mas ainda não ocorreu
+	necessariamente uma perda.
+	
+	A perda ocorre quando um pacote chega à fila e não
+	encontra espaço para ser armazenado. Assim, o pico
+	da janela observado no experimento pode ser um
+	pouco maior que o valor teórico.
+	
+	Os resultados dos experimentos reforçam a hipótese
+	de que os pacotes do ping, ao ocuparem espaço no
+	buffer, contribuem para que as perdas ocorram com
+	uma janela de congestionamento menor do que o previsto na teoria.
+	
+	\paragraph*{Razão entre o vale e o pico}\mbox{}\par
+	
+	No TCP Reno, espera-se que a janela seja reduzida
+	pela metade após uma perda detectada por três ACKs
+	duplicados. Assim, a razão entre o vale e o pico
 	deve ser aproximadamente $\beta=1/2$.
+	
+	Utilizando os valores observados nos experimentos
+	com ping:
 	
 	\textbf{Buffer de 100 pacotes:}
 	
@@ -472,8 +520,9 @@
 	\beta_{\text{obs}}=\frac{11}{22}=0{,}5
 	\]
 	
-	As duas razões são muito próximas de $1/2$, conforme
-	a previsão do modelo do TCP Reno.
+	As duas razões obtidas com os máximos e mínimos
+	do intervalo analisado ficaram próximas de $1/2$,
+	conforme a previsão do modelo do TCP Reno.
 	
 	% ==================================================
 	% QUESTÃO 2.4
@@ -481,54 +530,92 @@
 	
 	\subsubsection*{Questão 2.4 -- Tamanho do buffer e vazão}
 	
-	Aumentar o tamanho da fila do switch $s_1$ não faz
-	com que os pacotes sejam atendidos mais rapidamente,
-	pois a capacidade do enlace de gargalo continua sendo
-	1,5 Mb/s.
+	\paragraph*{Compromisso entre o tamanho do buffer, o atraso e a vazão}\mbox{}\par
 	
-	Se o gargalo já está continuamente ocupado, um buffer
-	maior apenas permite que mais pacotes aguardem na fila,
-	aumentando o atraso sem aumentar a vazão.
+	Se o buffer for muito pequeno, a fila pode ficar
+	vazia após uma redução da janela do TCP Reno.
+	Enquanto novos pacotes não chegam, o gargalo
+	fica ocioso e a vazão diminui.
 	
-	No modelo ideal, após a redução pela metade, a janela
-	deve continuar sendo pelo menos igual ao BDP, pois, se essa condição for satisfeita, haverá pacotes suficientes em trânsito para manter o gargalo ocupado, mesmo após a redução da janela:
+	Se o buffer já for suficiente para manter o gargalo
+	ocupado, aumentar seu tamanho não aumenta a vazão,
+	pois a taxa de serviço continua a mesma. Apenas
+	mais pacotes ficam esperando na fila, aumentando
+	o atraso.
+	
+	Existe, portanto, um compromisso (\textit{trade-off})
+	entre o tamanho do buffer, a vazão e o atraso.
+	Um buffer muito pequeno pode diminuir a vazão,
+	enquanto um buffer muito grande pode causar atrasos
+	excessivos. O ideal é utilizar o menor buffer que
+	mantenha o gargalo sempre ocupado.
+	
+	\paragraph*{Cálculo do tamanho mínimo do buffer}\mbox{}\par
+	
+	Quando a fila está cheia, a janela de congestionamento
+	é aproximadamente igual a $BDP+q$, pois existem
+	$BDP$ pacotes em trânsito, além dos $q$ pacotes
+	esperando na fila.
+	
+	Após uma perda, o TCP Reno reduz sua janela pela
+	metade. Assim, a janela passa a ser aproximadamente:
 	
 	\[
-	\frac{BDP+B}{2}\geq BDP
-	\qquad\Longrightarrow\qquad B\geq BDP
+	w_{\text{vale}}\approx\frac{BDP+q}{2}
 	\]
 	
-	Portanto, no modelo ideal, o tamanho mínimo do buffer
-	é dado por:
+	Para que o gargalo continue ocupado mesmo após essa
+	redução, a janela deve ser pelo menos igual ao $BDP$,
+	pois o $BDP$ representa a quantidade de dados em trânsito
+	necessária para manter o enlace ocupado sem atraso de fila.
+	
+	Portanto, devemos ter:
 	
 	\[
-	B_{\min}=BDP=RTT_{\text{prop}}\cdot\mu
+	\frac{BDP+q}{2}\geq BDP
+	\]
+	
+	Isolando $q$, obtemos:
+	
+	\[
+	BDP+q\geq 2BDP
+	\]
+	
+	\[
+	q\geq BDP
+	\]
+	
+	Assim, o menor tamanho de buffer
+	que mantém o gargalo ocupado é igual ao $BDP$:
+	
+	\[
+	q_{\min}=BDP=RTT_{\text{prop}}\cdot\mu
 	\]
 	
 	Substituindo os valores do experimento:
 	
 	\[
-	B_{\min}=0{,}020\cdot125
+	q_{\min}=0{,}020\cdot125
 	=2{,}5\;\text{pacotes}
 	\]
 	
-	Como o número de pacotes armazenados no buffer é
-	inteiro, arredondamos para cima:
+	Como o buffer comporta uma quantidade inteira de
+	pacotes, arredondamos para cima:
 	
 	\[
-	\boxed{B_{\min}=\lceil 2{,}5\rceil
+	\boxed{q_{\min}=\lceil 2{,}5\rceil
 		=3\;\text{pacotes}}
 	\]
 	
-	Para verificar essa previsão, realizamos um terceiro
-	experimento, com buffer de 3 pacotes, mantendo os
-	demais parâmetros.
+	\paragraph*{Comparação das vazões experimentais}\mbox{}\par
 	
-	As vazões médias de dados recebidos foram obtidas
-	a partir dos arquivos \texttt{iperf\_flow1.json} de
-	cada experimento, utilizando o campo
-	\texttt{end.sum\_received.bits\_per\_second} e
-	convertendo o valor para Mb/s.
+	Para verificar a previsão teórica, realizamos um
+	terceiro experimento, com buffer de 3 pacotes,
+	mantendo os demais parâmetros.
+	
+	As vazões médias foram obtidas a partir dos arquivos
+	\texttt{iperf\_flow1.json} dos três experimentos,
+	utilizando o Notebook \texttt{questao\_2\_4.ipynb}.
 	
 	\begin{center}
 		\renewcommand{\arraystretch}{1.3}
@@ -543,28 +630,44 @@
 		\end{tabular}
 	\end{center}
 	
-	As vazões são aproximadamente iguais nos três
-	experimentos. Portanto, os resultados indicam
-	que o aumento do buffer de 3 para 100 pacotes
-	não trouxe ganho relevante de vazão.
+	As vazões dos três experimentos foram praticamente
+	iguais. Portanto, aumentar o buffer de 3 para 20
+	ou 100 pacotes não trouxe um ganho relevante de vazão.
+	
+	\paragraph*{Análise da janela com buffer de 3 pacotes}\mbox{}\par
+	
+	Para verificar se a janela permaneceu acima do BDP
+	de 2,5 pacotes, analisamos as medições realizadas
+	entre 50 e 180 segundos.
+	
+	Encontramos quatro medições consecutivas em que a
+	janela atingiu 2 pacotes, ficando abaixo do BDP.
+	Essas medições ocorreram por volta de 125 segundos.
+	
+	Utilizando o Notebook \texttt{questao\_2\_4.ipynb},
+	ampliamos o gráfico nesse intervalo para observar
+	melhor esse comportamento.
 	
 	\begin{center}
 		\includegraphics[width=\textwidth]
-		{../ig_starter/dados/p2/q3/p2-q3-zoom.png}
+		{../ig_starter/dados/p2/q3/p2-q3-zoom-abaixo-bdp.png}
 		
-		{\small Gráfico ampliado do experimento com
-			buffer de 3 pacotes.}
+		{\small Instante em que a janela ficou abaixo do BDP.}
 	\end{center}
 	
-	No intervalo ampliado, o vale observado da janela
-	de congestionamento permanece acima do BDP de
-	2,5 pacotes, o que é compatível com a previsão
-	teórica de que o gargalo permanece ocupado.
+	Como mostra o gráfico, a janela ficou abaixo do BDP
+	durante um curto intervalo de tempo e logo voltou
+	a crescer.
 	
-	Esses resultados apoiam a previsão de que um buffer
-	de 3 pacotes é suficiente para aproveitar a capacidade
-	do gargalo nas condições estudadas. 
+	Utilizando o mesmo Notebook \texttt{questao\_2\_4.ipynb},
+	contamos as medições em que a janela ficou abaixo
+	do BDP e obtivemos uma porcentagem de 0,03\%.
+	Nas outras 99,97\% das medições, a janela permaneceu
+	acima do BDP.
 	
+	Embora a janela não tenha permanecido sempre acima
+	do BDP, as vazões dos três experimentos foram
+	praticamente iguais. Portanto, os resultados indicam que um buffer de 3 pacotes foi suficiente para aproveitar a capacidade do gargalo, mesmo que ele possa ter ficado ocioso por um curto intervalo de tempo perto de 125 segundos.
 	
 	\newpage
 	
@@ -593,7 +696,7 @@
 	\]
 	
 	Sendo $AM$ a média aritmética, $GM$ a média geométrica
-	e $\rho$ a utilização da capacidade no modelo.
+	e $\rho$ a utilização da capacidade do enlace no modelo.
 	
 	\textbf{Primeiro caso: $x=(8,2)$.}
 	
@@ -637,6 +740,9 @@
 	\approx0{,}3863
 	\]
 	
+	A tabela a seguir reúne os valores calculados para
+	as duas configurações das janelas de congestionamento.
+	
 	\begin{center}
 		\renewcommand{\arraystretch}{1.3}
 		\begin{tabular}{l|c|c}
@@ -655,8 +761,8 @@
 	Os resultados foram conferidos utilizando as funções
 	\texttt{unfairness} e \texttt{inefficiency}
 	do arquivo \texttt{ig\_metrics.py}, por meio
-	do programa \texttt{questao\_3\_1.py}.
-	Os valores obtidos pelo programa coincidiram com os
+	do Notebook \texttt{questao\_3\_1.ipynb}.
+	Os valores obtidos no Notebook coincidiram com os
 	resultados calculados à mão.
 	
 	A injustiça permanece constante porque, nos dois casos,
@@ -702,10 +808,15 @@
 		\qquad \lambda>0}
 	\]
 	
-	No modelo AIMD do TCP Reno, uma perda sincronizada
-	que reduz todas as janelas pela metade corresponde a
-	$\lambda=1/2$. Portanto, uma perda que reduz todas as
-	janelas na mesma proporção não altera a injustiça.
+	A demonstração mostra que multiplicar todas as janelas
+	pelo mesmo fator não altera a injustiça, pois a
+	proporção entre elas permanece a mesma.
+	
+	No TCP Reno, quando todos os fluxos reduzem suas
+	janelas pela metade ($\lambda=1/2$), a relação entre
+	os tamanhos das janelas permanece a mesma.
+	Por isso, a redução multiplicativa
+	sincronizada não altera a injustiça.
 	
 	% ==================================================
 	% QUESTÃO 3.2
@@ -716,7 +827,7 @@
 	\subsubsection*{Comparação entre a injustiça e o quadrado do desvio}
 	
 	Consideramos dois fluxos da forma:
-	
+
 	\[
 	x=(1+u,1-u),\qquad |u|<1
 	\]
@@ -786,6 +897,10 @@
 	\approx0{,}002503
 	\]
 	
+	A tabela a seguir compara os valores da injustiça
+	$\mathcal{U}$ com os valores de $u^2$, para os três
+	valores de $u$ considerados.
+	
 	\begin{center}
 		\renewcommand{\arraystretch}{1.3}
 		\begin{tabular}{c|c|c|c}
@@ -802,25 +917,86 @@
 	Observamos que a injustiça ficou próxima de $u^2$
 	nos três casos. A diferença entre os valores diminui
 	à medida que o desvio se aproxima de zero.
-	
+
 	\[
 	\boxed{\mathcal{U}\approx u^2
 		\quad\text{para }u\text{ próximo de zero}}
 	\]
 	
 	\subsubsection*{Redução do desvio e da injustiça a cada ciclo}
-	
+
 	No modelo AIMD, um ciclo é composto por uma redução
 	multiplicativa (MD), seguida de um aumento aditivo (AI).
 	
-	Consideramos perdas sincronizadas e dois fluxos TCP Reno
-	com RTTs iguais. Como o Reno aumenta a janela em um MSS
-	a cada RTT, ambos os fluxos aumentam suas janelas na
-	mesma proporção de tempo, mantendo constante a diferença
-	entre elas durante o aumento aditivo.
+	Consideramos que as perdas são sincronizadas, que os
+	dois fluxos TCP Reno têm RTTs iguais e que as perdas
+	sempre acontecem quando a soma das janelas atinge
+	a capacidade $c$, expressa em pacotes:
 	
-	No pico inicial, as janelas na escala normalizada
-	são $x_1=1+u$ e $x_2=1-u$. Logo:
+	\[
+	w_1+w_2=c
+	\]
+	
+	Durante o aumento aditivo, no modelo ideal, o TCP Reno
+	aumenta a janela de cada fluxo em um MSS a cada RTT.
+	Como os RTTs são iguais, ambas as janelas crescem
+	na mesma quantidade de pacotes até o próximo pico.
+	Portanto, a diferença entre as janelas permanece
+	constante durante o aumento aditivo.
+	
+	No pico inicial, como a soma das janelas é igual
+	a $c$, sua média é $c/2$. Normalizamos as janelas
+	dividindo ambas por essa média:
+	
+	\[
+	x_1=\frac{w_1}{c/2},
+	\qquad
+	x_2=\frac{w_2}{c/2}
+	\]
+	
+	Assim, a soma das janelas normalizadas no pico inicial é:
+	
+	\[
+	x_1+x_2=\frac{w_1+w_2}{c/2}
+	=\frac{c}{c/2}=2
+	\]
+	
+	Consequentemente, a média das janelas normalizadas
+	é igual a 1.
+	
+	Definimos $u$ como o desvio da primeira janela
+	em relação à média:
+	
+	\[
+	u=x_1-1
+	\qquad\Longrightarrow\qquad
+	x_1=1+u
+	\]
+	
+	Como a soma das janelas normalizadas é igual a 2,
+	temos:
+	
+	\[
+	x_2=2-x_1=2-(1+u)=1-u
+	\]
+	
+	Portanto, podemos representar as janelas no pico
+	inicial por:
+	
+	\[
+	x_1=1+u,\qquad x_2=1-u
+	\]
+	
+	Durante todo o ciclo, mantemos o divisor fixo em
+	$c/2$, ou seja, utilizamos sempre a média das janelas
+	no pico inicial, e não a média de cada instante.
+	
+	Como a capacidade $c$ permanece constante, a soma
+	das janelas não normalizadas volta a ser $c$ em todos os picos.
+	Consequentemente, na escala adotada, a soma volta
+	a ser 2 e a média volta a ser 1.
+	
+	No pico inicial, temos:
 	
 	\[
 	x_1-x_2=(1+u)-(1-u)=2u
@@ -855,7 +1031,7 @@
 	
 	Quando a soma das janelas volta ao valor inicial no
 	próximo pico (igual a 2 na escala adotada), sua média
-	volta a ser 1. Portanto, o novo desvio normalizado é:
+	volta a ser 1. Como a média das janelas vale 1, podemos escrever o desvio $u$ como a diferença das janelas dividida por 2, como mostrado anteriormente. Portanto, o novo desvio normalizado é:
 	
 	\begin{align*}
 		u_{\text{novo}}
@@ -901,54 +1077,7 @@
 	
 	Portanto, a injustiça diminui aproximadamente para um
 	quarto do valor anterior a cada ciclo completo, quando
-	os desvios são pequenos.
-	
-	\subsubsection*{Exemplo de um ciclo AIMD}
-	
-	Conside esse exemplo de janelas:
-	
-	\[
-	(12,8)
-	\xrightarrow{\text{MD}}
-	(6,4)
-	\xrightarrow{\text{AI}}
-	(11,9)
-	\]
-	
-	Para janelas não normalizadas $w_1$ e $w_2$, o desvio
-	normalizado é $u=(w_1-w_2)/(w_1+w_2)$.
-	
-	\begin{center}
-		\small
-		\renewcommand{\arraystretch}{1.3}
-		\begin{tabular}{l|c|c|c}
-			\hline
-			Instante & Janelas & Desvio absoluto & Desvio normalizado $u$ \\
-			\hline
-			Pico inicial & $(12,8)$ & $4/2=2$ & $4/20=0{,}20$ \\
-			Vale & $(6,4)$ & $2/2=1$ & $2/10=0{,}20$ \\
-			Pico seguinte & $(11,9)$ & $2/2=1$ & $2/20=0{,}10$ \\
-			\hline
-		\end{tabular}
-	\end{center}
-	
-	A redução multiplicativa mantém a proporção entre as
-	janelas (neste exemplo, a primeira janela é 1,5 vez
-	a segunda, tanto no pico quanto no vale). Por isso,
-	a injustiça $\mathcal{U}$ permanece constante.
-	
-	O desvio normalizado $u$ não se altera durante a redução
-	multiplicativa. Por isso, na demonstração \eqref{eq:reducao-injustica-ciclo},
-	quando substituímos $u_{\text{novo}}$ por
-	$\beta u_{\text{anterior}}$, estamos comparando dois
-	picos consecutivos, e não um pico com o próximo vale.
-	
-	O desvio não normalizado diminui por um fator $\beta$
-	tanto de um pico para um vale quanto entre dois picos
-	consecutivos, no modelo ideal. Entretanto, não é esse
-	desvio que estamos utilizando na demonstração
-	\eqref{eq:reducao-injustica-ciclo}.
-	
+	os desvios são pequenos.	
 	
 	\newpage
 	
@@ -969,52 +1098,119 @@
 		\resizebox{0.88\linewidth}{!}{%
 			\begin{tikzpicture}[every node/.style={font=\small}]
 				
-				% Emissores e receptor
-				\node[draw,rounded corners,minimum width=2cm,
-				minimum height=0.9cm,align=center] (h1) at (0,0.8)
-				{$h_1$\\{\scriptsize\texttt{h1-eth0}}};
-				\node[draw,rounded corners,minimum width=2cm,
-				minimum height=0.9cm,align=center] (h2) at (0,-0.8)
-				{$h_2$\\{\scriptsize\texttt{h2-eth0}}};
-				\node[draw,rounded corners,minimum width=1.4cm,
-				minimum height=0.9cm] (r) at (13.9,0) {$r$};
+				% Cores das interfaces
+				\colorlet{corH1}{green!50!black}
+				\colorlet{corH2}{orange!85!black}
+				\colorlet{corS1}{blue}
 				
-				% Switches com as mesmas dimensões
-				\draw[rounded corners=2pt] (4.2,-1.15) rectangle (6.4,1.15);
-				\draw[rounded corners=2pt] (9.8,-1.15) rectangle (12,1.15);
-				\node at (5.3,0) {$s_1$};
-				\node at (10.9,0) {$s_2$};
+				% Switches circulares
+				\node[draw,circle,minimum size=1.6cm]
+				(s1) at (5.3,0) {$s_1$};
 				
-				% Enlaces de acesso
-				\draw (h1.east) -- (4.2,0.8)
+				\node[draw,circle,minimum size=1.6cm]
+				(s2) at (10.9,0) {$s_2$};
+				
+				% Referência para alinhar os emissores
+				\coordinate (origem) at (0,0);
+				
+				% Emissores
+				\node[draw,rounded corners,
+				minimum width=1.4cm,minimum height=0.65cm]
+				(h1) at (origem |- s1.136) {$h_1$};
+				
+				\node[draw,rounded corners,
+				minimum width=1.4cm,minimum height=0.65cm]
+				(h2) at (origem |- s1.224) {$h_2$};
+				
+				% Receptor
+				\node[draw,rounded corners,
+				minimum width=1.4cm,minimum height=0.65cm]
+				(r) at (13.9,0) {$r$};
+				
+				% Enlaces de acesso horizontais
+				\draw (h1.east) -- (s1.136)
 				node[midway,above] {40 ms};
-				\draw (h2.east) -- (4.2,-0.8)
+				
+				\draw (h2.east) -- (s1.224)
 				node[midway,above] {40 ms};
 				
-				% Enlace de gargalo e enlace até o receptor
-				\draw[->] (6.4,0) -- (9.65,0)
+				% Enlace de gargalo
+				\draw[->] (s1.east) -- (s2.west)
 				node[midway,above] {$C=10$ Mb/s};
-				\draw (12,0) -- (r.west);
 				
-				% Interfaces representadas como portas nas bordas
-				\draw[fill=white] (4.05,0.64) rectangle (4.35,0.96);
-				\draw[fill=white] (4.05,-0.96) rectangle (4.35,-0.64);
-				\draw[fill=blue!15,draw=blue] (6.25,-0.16) rectangle (6.55,0.16);
-				\draw[fill=white] (9.65,-0.16) rectangle (9.95,0.16);
-				\draw[fill=white] (11.85,-0.16) rectangle (12.15,0.16);
+				% Enlace até o receptor
+				\draw (s2.east) -- (r.west);
+				
+				% Interface de H1
+				\node[draw=corH1,fill=corH1!15,
+				minimum size=3mm,inner sep=0pt]
+				(p1) at (h1.east) {};
+				
+				\node[below right,font=\footnotesize,
+				text=corH1]
+				at (p1.south) {\texttt{h1-eth0}};
+				
+				% Interface de H2
+				\node[draw=corH2,fill=corH2!15,
+				minimum size=3mm,inner sep=0pt]
+				(p2) at (h2.east) {};
+				
+				\node[below right,font=\footnotesize,
+				text=corH2]
+				at (p2.south) {\texttt{h2-eth0}};
+				
+				% Interfaces de S1
+				\node[draw=corS1,fill=corS1!15,
+				minimum size=3mm,inner sep=0pt]
+				(s1p1) at (s1.136) {};
+				
+				\node[draw=corS1,fill=corS1!15,
+				minimum size=3mm,inner sep=0pt]
+				(s1p2) at (s1.224) {};
+				
+				\node[draw=corS1,fill=corS1!15,
+				minimum size=3mm,inner sep=0pt]
+				(s1p3) at (s1.east) {};
 				
 				% Nomes das interfaces de S1
-				\node[anchor=north east,font=\footnotesize,inner sep=1pt]
-				at (4.02,0.68) {\texttt{s1-eth1}};
-				\node[anchor=north east,font=\footnotesize,inner sep=1pt]
-				at (4.02,-0.92) {\texttt{s1-eth2}};
-				\node[anchor=north west,font=\footnotesize,blue,inner sep=1pt]
-				at (6.80,-0.13) {\texttt{s1-eth3}};
+				\node[anchor=north east,font=\footnotesize,
+				text=corS1,xshift=-1mm,yshift=-0.5mm,
+				inner sep=1pt]
+				at (s1p1.south west) {\texttt{s1-eth1}};
 				
-				% Buffer associado à porta de saída do gargalo
-				\node[blue,font=\footnotesize,align=center] (buffer)
-				at (6.65,-1.65) {Buffer: $B=100$ pacotes};
-				\draw[blue,->] (buffer.north) -- (6.65,-0.38) -- (6.52,-0.16);
+				\node[anchor=north east,font=\footnotesize,
+				text=corS1,xshift=-1mm,yshift=-0.5mm,
+				inner sep=1pt]
+				at (s1p2.south west) {\texttt{s1-eth2}};
+				
+				\node[below right,font=\footnotesize,
+				text=corS1]
+				at (s1p3.south) {\texttt{s1-eth3}};
+				
+				% Interfaces de S2 sem cores e sem nomes
+				\node[draw,fill=white,
+				minimum size=3mm,inner sep=0pt]
+				at (s2.west) {};
+				
+				\node[draw,fill=white,
+				minimum size=3mm,inner sep=0pt]
+				at (s2.east) {};
+				
+				% Interface do receptor sem cor e sem nome
+				\node[draw,fill=white,
+				minimum size=3mm,inner sep=0pt]
+				at (r.west) {};
+				
+				% Posição vertical do texto do buffer
+				\coordinate (nivelbuffer) at (0,-1.65);
+				
+				% Texto do buffer em preto
+				\node[black,font=\footnotesize,align=center]
+				(buffer) at (s1p3.south |- nivelbuffer)
+				{Buffer: $B=100$ pacotes};
+				
+				% Seta vertical em preto
+				\draw[black,->] (buffer.north) -- (s1p3.south);
 				
 			\end{tikzpicture}%
 		}
@@ -1037,8 +1233,8 @@
 	e um receptor ($r$). Os dois fluxos TCP atravessam o
 	mesmo enlace de gargalo, localizado entre $s_1$ e $s_2$.
 	
-	O início escalonado dos fluxos permite criar uma
-	injustiça inicial, pois, quando o segundo fluxo começa,
+	O início escalonado dos fluxos, ou seja, configurar que um fluxo comece a transmitir antes do outro, permite criar uma
+	injustiça inicial. Quando o segundo fluxo começa,
 	o primeiro já possui uma janela de congestionamento
 	relativamente grande.
 	
@@ -1064,24 +1260,28 @@
 	\]
 	
 	\[
-	\boxed{c\approx133{,}33\;\text{pacotes}}
+	\boxed{c=133{,}33\;\text{pacotes}}
 	\]
 	
-	Esse valor representa a capacidade máxima teórica que a rede comporta antes de ocorrer uma perda por buffer cheio.
+	Esse valor representa uma estimativa da capacidade
+	da rede em pacotes, considerando os pacotes em
+	trânsito e os armazenados no buffer. Essa capacidade
+	é compartilhada pelos dois fluxos TCP.
 	
 	\subsubsection*{Resultados experimentais}
 	
 	\begin{center}
 		\includegraphics[width=\textwidth]
-		{../ig_starter/dados/p4/reno-n2-B100/rep1/p4-cwnd-reno-n2-B100.png}
+		{../ig_starter/dados/p4/reno-n2-B100/rep1/p4-cwnd-reno-n2-B100-marcado.png}
 		
 		{\small Evolução das janelas de congestionamento
 			dos dois fluxos TCP Reno.}
 	\end{center}
 	
-	O gráfico foi gerado com o programa
-	\texttt{plot\_cwnd.py}, utilizando os dados de ambos
-	os fluxos.
+	O gráfico foi gerado utilizando o Notebook
+	\texttt{questao\_4\_1.ipynb}, que carrega os dados
+	dos dois fluxos por meio da função \texttt{load\_run}
+	do arquivo \texttt{ig\_metrics.py}.
 	
 	Inicialmente, somente o primeiro fluxo (azul) está
 	ativo. A partir de 15 segundos, o segundo fluxo
@@ -1097,19 +1297,15 @@
 	identificar visualmente os possíveis eventos de perda.
 	
 	\begin{itemize}
-		\item Em torno de 20 e 25 segundos, observamos
-		reduções próximas no tempo nas duas janelas,
-		sugerindo eventos de perda sincronizados.
+		\item Na maior parte dos eventos de perda, observamos
+		reduções das duas janelas em instantes próximos,
+		o que indica perdas sincronizadas.
+		
 		\item Por volta de 29, 67 e 114 segundos, observamos
 		reduções isoladas da janela do segundo fluxo,
-		enquanto o primeiro ainda mantém ou aumenta sua janela.
-		São exemplos de possíveis perdas dessincronizadas.
+		enquanto a janela do primeiro continua aumentando.
+		São exemplos de perdas dessincronizadas.
 	\end{itemize}
-	
-	Os instantes citados são aproximados, obtidos pela
-	observação do gráfico. A maioria das reduções ocorre
-	em instantes próximos, mas há momentos em que
-	apenas um fluxo reduz sua janela.
 	
 	% ==================================================
 	% QUESTÃO 4.2
@@ -1121,12 +1317,12 @@
 	fluxos em um vetor:
 	
 	\[
-	x(t)=(cwnd_1(t),cwnd_2(t))
+	x(t)=(w_1(t),w_2(t))
 	\]
 	
 	Como os dois fluxos possuem o mesmo RTT de propagação,
 	consideramos justo que suas janelas tenham o mesmo
-	tamanho. Por isso, utilizamos $\boldsymbol{\mu}=(1,1)$,
+	tamanho. Por isso, utilizamos ${\mu}=(1,1)$,
 	que representa a proporção desejada entre as janelas.
 	
 	A capacidade utilizada foi a calculada anteriormente:
@@ -1143,12 +1339,17 @@
 	\approx(66{,}67;66{,}67)
 	\]
 	
-	O programa \texttt{questao\_4\_2.py} utilizou as
-	funções do arquivo \texttt{ig\_metrics.py} para alinhar
-	as amostras dos dois fluxos em uma grade temporal de
-	10 ms. Para cada instante, foram calculadas a injustiça,
-	a ineficiência e a divergência de Itakura-Saito, conforme
-	as fórmulas da Seção 3.2 (página 5) do enunciado.
+	No Notebook \texttt{questao\_4\_2.ipynb}, utilizamos
+	as funções do arquivo \texttt{ig\_metrics.py} para
+	alinhar as medições dos dois fluxos. Como as janelas podem ser medidas em instantes
+	diferentes, organizamos os dados em intervalos de
+	10 ms, utilizando o último valor registrado de
+	cada janela até o instante considerado.
+	
+	Dessa forma, calculamos a injustiça, a ineficiência
+	e a divergência de Itakura-Saito em cada instante,
+	de acordo com as fórmulas da Seção 3.2 (página 5)
+	do enunciado.
 	
 	Por exemplo, em $t=20{,}00$ s, obtivemos o vetor
 	$x(t)=(89,42)$. Aplicando as fórmulas, encontramos:
@@ -1159,14 +1360,14 @@
 	\qquad D_{IS}\approx0{,}13810.
 	\]
 	
-	Nesse instante, a soma das janelas é de 131 pacotes,
-	próxima da capacidade teórica, o que explica a pequena
+	Nesse instante, a soma das janelas é de $131$ pacotes,
+	próxima da capacidade teórica de $133,33$ pacotes, o que explica a pequena
 	ineficiência. Entretanto, as janelas são diferentes,
 	resultando em uma injustiça maior que a ineficiência.
 	
 	\begin{center}
 		\includegraphics[width=\textwidth]
-		{../ig_starter/dados/p4/reno-n2-B100/rep1/p4-decomp-reno-n2-B100.png}
+		{../ig_starter/dados/p4/reno-n2-B100/rep1/p4-decomp-reno-n2-B100-marcado.png}
 		
 		{\small Evolução da injustiça, da ineficiência
 			e da divergência de Itakura-Saito.}
@@ -1178,12 +1379,24 @@
 	
 	\textbf{Injustiça ($\mathcal{U}$):}
 	
-	A injustiça é elevada quando o segundo fluxo começa a
-	transmitir, pois as janelas são inicialmente muito
-	diferentes. Depois, tende a diminuir conforme as
-	janelas se aproximam. Também são observados picos
-	de injustiça associados a momentos em que as
-	janelas se afastam ou sofrem reduções diferentes.
+	Por volta de 15 segundos, o segundo fluxo começa a
+	transmitir. Nesse momento, as janelas possuem tamanhos
+	muito diferentes, o que explica a alta injustiça inicial.
+	Depois, a injustiça tende a diminuir conforme as
+	janelas se aproximam.
+	
+	Por volta de 29, 67 e 114 segundos, a injustiça volta
+	a aumentar devido às reduções dessincronizadas
+	observadas na questão 4.1. Nesses casos, a injustiça
+	permanece elevada por mais tempo e diminui aos poucos,
+	conforme as janelas voltam a se aproximar.
+	
+	Também aparecem picos estreitos de injustiça, que
+	podem ocorrer quando um fluxo reduz sua janela um
+	pouco antes do outro. Durante esse pequeno intervalo
+	de tempo, as janelas ficam mais diferentes, aumentando
+	a injustiça. Quando o segundo fluxo também reduz sua
+	janela, a injustiça volta a diminuir.
 	
 	\textbf{Ineficiência ($I$):}
 	
@@ -1195,14 +1408,14 @@
 	\textbf{Divergência de Itakura-Saito ($D_{IS}$):}
 	
 	A divergência mede o afastamento em relação à
-	configuração ótima, reunindo as contribuições da
-	injustiça e da ineficiência. Quando a injustiça
-	é muito pequena, a divergência apresenta um
-	comportamento próximo ao da ineficiência. 
-	Por volta
-	de 67 segundos (marcado em vermelho no gráfico), por exemplo, a injustiça volta a
-	crescer e o gráfico da divergência se afasta do
-	gráfico da ineficiência.
+	configuração ótima, sendo dada pela soma da injustiça
+	com a ineficiência.
+	
+	Quando a injustiça é muito pequena, a divergência
+	apresenta valores próximos aos da ineficiência.
+	Por volta de 67 segundos, por exemplo, a injustiça
+	volta a crescer, aumentando a diferença entre
+	os valores da divergência e da ineficiência.
 	
 	\subsubsection*{Verificação numérica da identidade}
 	
@@ -1249,7 +1462,7 @@
 	Para detectar uma possível perda, verificamos se:
 	
 	\begin{itemize}
-		\item O valor de \texttt{ssthresh} mudou; ou
+		\item O valor de \texttt{ssthresh} mudou ou
 		\item A janela diminuiu mais de 20\% entre duas
 		medições consecutivas.
 	\end{itemize}
@@ -1258,7 +1471,8 @@
 	a janela diminui aos poucos durante a recuperação
 	de uma perda.
 	
-	Obtivemos os seguintes resultados:
+	Utilizando o Notebook \texttt{questao\_4\_3.ipynb},
+	obtivemos os seguintes resultados:
 	
 	\begin{center}
 		\begin{tabular}{c|c|c}
@@ -1274,7 +1488,8 @@
 	\subsubsection*{Agrupamento das reduções}
 	
 	Para agrupar as reduções próximas no tempo,
-	utilizamos o RTT médio dos dois fluxos:
+	calculamos, no mesmo Notebook, o RTT médio
+	de cada fluxo e a média desses dois valores:
 	
 	\[
 	RTT_{\text{médio}}=
@@ -1284,9 +1499,11 @@
 	\]
 	
 	Escolhemos uma tolerância de 0,25 s, aproximadamente
-	o dobro do RTT médio.
+	o dobro do RTT médio, para agrupar as reduções. Assim, se a diferença entre os tempos de duas reduções, uma do fluxo $1$ e uma do fluxo $2$, é menor do que $0,25$, então elas fazem parte do mesmo grupo.
 	
-	Foram obtidos os seguintes resultados:
+	Após o agrupamento das reduções no Notebook
+	\texttt{questao\_4\_3.ipynb}, obtivemos os seguintes
+	resultados:
 	
 	\begin{center}
 		\begin{tabular}{l|c}
@@ -1301,8 +1518,42 @@
 		\end{tabular}
 	\end{center}
 	
-	Na maioria dos eventos, os dois fluxos reduziram
-	suas janelas em instantes próximos.
+	Dos 23 eventos detectados, em 18 (aproximadamente 78\%)
+	os dois fluxos reduziram suas janelas em instantes
+	próximos, enquanto em apenas 5 um único fluxo reduziu
+	sua janela. Portanto, a maioria dos eventos de
+	redução foi sincronizada.
+	
+	\subsubsection*{Comparação entre a detecção visual e automática}
+	
+	Na questão 4.1, identificamos visualmente perdas dessincronizadas por volta de 29, 67 e 114
+	segundos.
+	
+	Utilizando o Notebook \texttt{questao\_4\_3.ipynb},
+	comparamos esses instantes com as reduções detectadas
+	automaticamente pela função \texttt{detect\_backoffs()}.
+	
+	\begin{center}
+		\renewcommand{\arraystretch}{1.3}
+		\begin{tabular}{c|c}
+			\hline
+			Identificação visual (s) & Detecção automática \\
+			\hline
+			29  & 29,1809 s \\
+			67  & não identificada \\
+			114 & não identificada \\
+			\hline
+		\end{tabular}
+	\end{center}
+	
+	Das três reduções identificadas visualmente, apenas
+	a de aproximadamente 29 segundos foi detectada
+	automaticamente pela função \texttt{detect\_backoffs()}.
+	
+	Uma possível explicação é que algumas reduções
+	ocorreram aos poucos, sem alteração do ssthresh.
+	Essa possibilidade motivou a criação de um
+	critério adicional de detecção na questão 4.4.
 	
 	\subsubsection*{Cálculo da injustiça antes e depois das perdas}
 	
@@ -1344,86 +1595,171 @@
 	\end{center}
 	
 	$t_{\min}$ e $t_{\max}$ representam, respectivamente,
-	os instantes da primeira e da última redução do grupo.
+	os instantes da primeira e da última redução do grupo. Esperamos aproximadamente um RTT após a última
+	redução porque, no Linux, a diminuição da janela
+	após uma perda pode ocorrer aos poucos. Dessa forma,
+	damos mais tempo para que a redução seja concluída.
 	
-	Esperamos aproximadamente um RTT após a última
-	redução porque, no Linux, as janelas diminuem aos poucos
-	durante a recuperação.
+	Dos 23 eventos detectados, analisamos 21. Descartamos
+	o primeiro evento, pois o segundo fluxo (laranja)
+	ainda não havia iniciado sua transmissão, e o último
+	evento, pois o primeiro fluxo (azul) já havia terminado.
 	
-	Dos 23 eventos detectados, analisamos 21, pois nos
-	outros dois nem todos os fluxos estavam ativos.	
+	Esses dois eventos foram descartados porque a fórmula da
+	injustiça utiliza os valores das janelas dos dois
+	fluxos. Portanto, ambos precisam estar ativos para
+	que suas janelas possam ser utilizadas no cálculo.	
 	
 	\subsubsection*{Comparação da injustiça antes e depois}
 	
 	Na Parte 3, vimos que a injustiça não muda quando
 	todas as janelas diminuem pelo mesmo fator.
-	
-	Alguns resultados do nosso experimento foram:
+		
+	A tabela abaixo apresenta alguns dos resultados
+	obtidos no Notebook \texttt{questao\_4\_3.ipynb},
+	comparando a injustiça antes e depois de cada
+	evento de perda.
 	
 	\begin{center}
-		\begin{tabular}{c|c|c|c}
+		\begin{tabular}{c|c|c|c|c}
 			\hline
 			Tempo (s) & Fluxos atingidos &
-			$\mathcal{U}$ antes & $\mathcal{U}$ depois \\
+			$\mathcal{U}$ antes & $\mathcal{U}$ depois &
+			$\Delta\mathcal{U}$ \\
 			\hline
-			29,1809  & 1 & 0,009316 & 0,061225 \\
-			58,3008  & 2 & 0,000216 & 0,035227 \\
-			121,1114 & 2 & 0,020007 & 0,018209 \\
+			29,1809  & 1 & 0,009316 & 0,061225 & $+0,051909$ \\
+			58,3008  & 2 & 0,000216 & 0,035227 & $+0,035011$ \\
+			121,1114 & 2 & 0,020007 & 0,018209 & $-0,001798$ \\
 			\hline
 		\end{tabular}
 	\end{center}
 	
-	Em nosso experimento, a injustiça mudou mesmo quando
-	os dois fluxos reduziram suas janelas.
+	Dos 21 eventos analisados, em 18 os dois fluxos
+	reduziram suas janelas. Por volta de 121,11 segundos,
+	a injustiça diminuiu apenas de 0,020007 para 0,018209,
+	ficando próxima da previsão de que a injustiça
+	permanece constante.
 	
-	Embora o TCP Reno tenha como objetivo reduzir a janela
-	pela metade após uma perda sem timeout, essa redução
-	pode ocorrer gradualmente no Linux.
+	Entretanto, nem todos os resultados ficaram próximos
+	da previsão teórica. Por volta de 58,30 segundos,
+	por exemplo, a injustiça aumentou de 0,000216 para
+	0,035227, mesmo com a redução das duas janelas.
 	
-	Assim, no instante escolhido para calcular a injustiça,
-	um fluxo pode já ter reduzido sua janela pela metade,
-	enquanto o outro ainda está diminuindo a sua janela.
+	Uma possível explicação é que, no Linux, a redução
+	das janelas pode ocorrer aos poucos. Assim, no
+	instante escolhido para calcular a injustiça, uma
+	janela pode ainda estar diminuindo enquanto a outra
+	já terminou sua redução.
 	
-	Isso pode explicar por que a injustiça mudou mesmo
-	quando os dois fluxos sofreram redução.
+	\subsubsection*{Soma das janelas antes das perdas: teoria e experimento}
+	
+	Conforme solicitado no enunciado, comparamos o valor
+	teórico de $c=BDP+B$ com a média das somas das janelas
+	dos dois fluxos imediatamente antes das perdas.
+	
+	Utilizando o Notebook \texttt{questao\_4\_3.ipynb},
+	somamos as janelas dos dois fluxos 10 ms antes de
+	cada um dos 21 eventos analisados e calculamos a
+	média dessas somas.
+	
+	\begin{center}
+		\begin{tabular}{l|c}
+			\hline
+			Medida & Valor (pacotes) \\
+			\hline
+			Valor teórico ($BDP+B$) & 133,33 \\
+			Valor experimental & 134,76 \\
+			Diferença & 1,43 \\
+			\hline
+		\end{tabular}
+	\end{center}
+	
+	O valor experimental ficou apenas 1,43 pacote
+	acima do valor teórico, uma diferença de
+	aproximadamente 1,07\%.
+	
+	Portanto, os resultados são compatíveis com a
+	previsão de que a soma das janelas antes das perdas
+	é aproximadamente igual ao $BDP$ somado à capacidade
+	do buffer.
 	
 	\subsection*{Questão 4.4 -- Razão da injustiça entre ciclos}
 	
 	Repetimos três vezes o experimento da Questão 4.1,
 	mantendo as mesmas configurações.
 	
-	Calculamos a injustiça nos picos das janelas
-	e dividimos o valor de cada pico pelo valor
-	do pico anterior:
-	
-	\[
-	r=\frac{\mathcal{U}_{\text{novo}}}
-	{\mathcal{U}_{\text{anterior}}}
-	\]
-	
-	Não consideramos os picos durante o slow start
-	nem aqueles em que as janelas já estavam
-	praticamente iguais, com diferença de um pacote.
+	\subsubsection*{Detecção das reduções graduais}
 	
 	Durante a análise, percebemos que algumas reduções
-	da janela não foram detectadas porque aconteceram
-	gradualmente, sem alteração do ssthresh.
-	
-	Por isso, acrescentamos uma função que verifica
-	quanto a janela diminuiu desde o início da redução,
-	em vez de comparar apenas duas amostras consecutivas.
+	graduais não foram identificadas pela função original \texttt{detect\_backoffs()}. Por isso, acrescentamos uma função complementar
+	no Notebook \texttt{questao\_4\_4.ipynb}.
+		
+	A função \texttt{detectar\_quedas\_graduais()}
+	identifica o início de uma redução quando a janela
+	fica menor que na medição anterior. A partir daí,
+	acompanha quanto a janela diminui em relação ao
+	valor que tinha antes da primeira queda.
 	
 	Se a redução acumulada ultrapassar 20\%, registramos
 	uma possível perda, desde que ela ainda não tenha
-	sido detectada pela função original.
+	sido detectada pela função \texttt{detect\_backoffs()},
+	do arquivo \texttt{ig\_metrics.py}.
 	
-	Obtivemos os seguintes resultados:
+	\subsubsection*{Seleção dos ciclos limpos}
+	
+	Para selecionar os ciclos utilizados na análise,
+	desconsideramos os picos em que apenas um fluxo
+	estava ativo ou em que algum dos fluxos ainda
+	estava em slow start.
+	
+	Encerramos a análise quando a injustiça atingiu
+	o piso de ruído indicado no enunciado:
+	
+	\[
+	\mathcal{U}_{\text{ruído}}
+	\approx\frac{1}{(2\overline{w})^2}
+	\]
+	
+	Também encerramos a análise quando a diferença
+	entre as janelas chegou a um pacote ou menos.
+	Pela teoria, em condições ideais de perdas
+	sincronizadas, essa diferença deveria diminuir
+	pela metade a cada ciclo. Entretanto, como as
+	janelas são medidas em números inteiros de pacotes,
+	uma diferença de meio pacote não pode ser
+	representada nos dados experimentais.
+	
+	Após a aplicação desses critérios, obtivemos
+	11, 7 e 6 picos válidos na primeira, segunda
+	e terceira repetições, respectivamente.
+	
+	Calculamos a razão entre as injustiças de dois
+	picos consecutivos, tanto para ciclos com perdas
+	sincronizadas quanto para ciclos com perdas
+	dessincronizadas:
+	
+	\[
+	r=\frac{\mathcal{U}_{m+1}}{\mathcal{U}_{m}}
+	\]
+	
+	Obtivemos 10, 6 e 5 razões nas três repetições,
+	totalizando 21 razões calculadas.
+	
+	Entretanto, para calcular a razão média e compará-la
+	com a previsão teórica, utilizamos apenas as 20
+	razões correspondentes aos ciclos que começaram
+	com reduções aparentemente sincronizadas.
+	
+	\subsubsection*{Razões médias experimentais}
+	
+	Utilizando o Notebook \texttt{questao\_4\_4.ipynb},
+	obtivemos os seguintes resultados:
 	
 	\begin{center}
 		\renewcommand{\arraystretch}{1.2}
 		\begin{tabular}{c|c|c|c}
 			\hline
-			Repetição & Ciclos & Sincronizados & Razão média \\
+			Repetição & Ciclos limpos & Sincronizados & Razão média \\
 			\hline
 			1 & 10 & 9 & 0,3601 \\
 			2 & 6 & 6 & 0,3825 \\
@@ -1432,18 +1768,19 @@
 		\end{tabular}
 	\end{center}
 	
-	Dos 21 ciclos analisados, 20 começaram com perdas
-	aparentemente sincronizadas.
-	
-	Considerando esses ciclos, calculamos a média de
-	cada repetição e, depois, a média geral:
+	Considerando os 20 ciclos com perdas sincronizadas, calculamos a média
+	das razões de $\mathcal{U}$ de cada repetição e, depois, a média
+	geral das três repetições:
 	
 	\[
 	\boxed{\overline{r}=0{,}3316}
 	\]
 	
-	Calculamos o intervalo de confiança de 95\%
-	a partir das médias das três repetições:
+	\subsubsection*{Intervalo de confiança e comparação com a teoria}
+	
+	Calculamos, no mesmo Notebook, o intervalo de
+	confiança aproximado de 95\%, utilizando a
+	distribuição $t$ de Student:
 	
 	\[
 	IC_{95\%}=\overline{r}\pm4{,}303
@@ -1461,11 +1798,36 @@
 	Entretanto, o intervalo é amplo, indicando que
 	ainda há incerteza na estimativa.
 	
-	No ciclo em que apenas um fluxo sofreu redução,
-	a razão foi de 12,64. Nesse caso, a injustiça
-	aumentou em vez de diminuir. Isso pode ter acontecido porque a previsão teórica
-	de 0,25 considera perdas sincronizadas.
+	No quarto ciclo da primeira repetição, obtivemos
+	o seguinte resultado:
 	
+	\begin{center}
+		\renewcommand{\arraystretch}{1.2}
+		\begin{tabular}{c|c|c|c}
+			\hline
+			Repetição & Ciclo & Fluxos que reduziram & Razão \\
+			\hline
+			1 & 4 & 1 & 12,642767 \\
+			\hline
+		\end{tabular}
+	\end{center}
+	
+	Nesse ciclo, apenas um fluxo sofreu redução e a
+	razão 
+	$r=\frac{\mathcal{U}_{m+1}}
+	{\mathcal{U}_{m}}$
+	foi de aproximadamente 12,64, indicando que
+	a injustiça aumentou em vez de diminuir. Esse resultado pode ser explicado pelo fato de
+	a previsão teórica de 0,25 considerar perdas
+	sincronizadas, em que ambos os fluxos reduzem
+	suas janelas pelo mesmo fator $\beta=1/2$.
+	
+	Quando apenas um fluxo sofre uma perda, no modelo
+	ideal, sua janela é multiplicada por $1/2$,
+	enquanto a janela do outro fluxo permanece
+	inalterada, correspondendo ao fator $1$.
+	Portanto, as hipóteses da previsão teórica
+	não são satisfeitas no ciclo $4$ da repetição $1$.
 	\newpage
 	
 	% ==================================================
@@ -1483,14 +1845,18 @@
 	e buffer de 2000 pacotes.
 	
 	O buffer grande e a capacidade elevada foram escolhidos
-	para evitar perdas por falta de espaço na fila. As perdas
-	aleatórias foram introduzidas pelo NetEm na interface de
-	saída do switch $s_1$, com probabilidade $p$.
+	para minimizar as perdas por falta de espaço na fila.
+	As perdas aleatórias foram introduzidas pelo
+	\texttt{netem} na interface de saída do switch $s_1$,
+	com probabilidade $p$.
 	
 	Para cada uma das quatro probabilidades de perda,
-	realizamos três repetições de 200 segundos, totalizando
-	12 experimentos. O programa
-	\texttt{questao\_5\_1\_experimentos.py} executou as rodadas.
+	realizamos três repetições de 200 segundos,
+	totalizando 12 experimentos.
+	
+	Os comandos utilizados para executar as 12 rodadas
+	estão disponíveis no arquivo \texttt{README\_GRUPO.md},
+	na seção referente à Parte 5.
 	
 	\subsubsection*{Janelas médias experimentais}
 	
@@ -1516,6 +1882,7 @@
 			0,02   & 8,59  & 8,08  & 8,84  & 8,50  & 8,63  & $-1,42$ \\
 			\hline
 		\end{tabular}
+		\label{tab:janelas-medias}
 	\end{center}
 	
 	\subsubsection*{Ajuste da reta e cálculo de $\hat{\alpha}$}
@@ -1537,32 +1904,56 @@
 	\subsubsection*{Intervalo de confiança de 95\%}
 	
 	Para calcular o intervalo de confiança, ajustamos três
-	retas adicionais. A primeira utilizou os dados da
-	repetição 1 de cada probabilidade, a segunda os da
-	repetição 2, e a terceira os da repetição 3.
-	
-	Obtivemos os valores de $\hat{\alpha}$ de
-	$1{,}9560$, $1{,}9746$ e $2{,}0264$.
-	
-	Calculamos a média e o desvio padrão dos três valores
-	de $\hat{\alpha}$ obtidos. A partir desses resultados,
-	calculamos o intervalo de confiança de 95\% utilizando
-	a distribuição $t$ de Student:
+	retas adicionais. Cada reta utilizou os quatro valores
+	de janela média de uma mesma repetição.
+		
+	Obtivemos três estimativas do expoente $\alpha$:
 	
 	\[
-	IC_{95\%}=\overline{\alpha}\pm4{,}303\frac{s}{\sqrt{3}}
+	\alpha_1=1{,}9560,\qquad
+	\alpha_2=1{,}9746,\qquad
+	\alpha_3=2{,}0264
+	\]
+	
+	Calculamos a média dessas três estimativas:
+	
+	\[
+	\overline{\alpha}
+	=\frac{\alpha_1+\alpha_2+\alpha_3}{3}
+	\approx1{,}9857
+	\]
+	
+	Utilizando essa média e o desvio padrão $s$ das
+	três estimativas, calculamos o intervalo de confiança
+	aproximado de 95\% pela distribuição $t$ de Student:
+	
+	\[
+	IC_{95\%}=\overline{\alpha}\pm4{,}303
+	\frac{s}{\sqrt{3}}
 	\]
 	
 	\[
 	\boxed{IC_{95\%}=[1{,}8950;\,2{,}0763]}
 	\]
 	
-	O alfa médio foi 1,9857, igual ao resultado da reta
-	principal até quatro casas decimais. Como o valor teórico
-	de 2 está dentro do intervalo, o resultado é compatível
-	com a previsão para o TCP Reno.
+	A média $\overline{\alpha}=1{,}9857$ coincidiu,
+	até quatro casas decimais, com a estimativa
+	$\hat{\alpha}$ obtida pela reta principal.
+		
+	Obtivemos $\hat{\alpha}=1{,}9857$, valor próximo
+	do valor teórico de 2 para o TCP Reno. Além disso,
+	o intervalo de confiança de 95\%, dado por
+	$[1{,}8950;\,2{,}0763]$, contém o valor teórico. Portanto, o resultado experimental é compatível
+	com a previsão teórica.
 	
 	\subsubsection*{Comparação com a lei de Mathis}
+	
+	A lei de Mathis prevê que a janela média do TCP Reno
+	depende da probabilidade de perda $p$ da seguinte forma:
+	
+	\[
+	\overline{w}_{\text{Mathis}}\approx\frac{1{,}22}{\sqrt{p}}
+	\]
 	
 	\begin{center}
 		\includegraphics[width=0.95\textwidth]
@@ -1574,19 +1965,53 @@
 			repetições, transformado para a escala logarítmica.}
 	\end{center}
 	
-	Observamos que, conforme a probabilidade de perda aumenta,
-	a janela média diminui. Por exemplo, para $p=0{,}0002$
-	obtivemos 86,30 pacotes, enquanto para $p=0{,}02$
-	obtivemos 8,50 pacotes.
+	Os pontos pretos representam as janelas médias obtidas
+	nos experimentos. Conforme a tabela de janelas médias
+	experimentais, apresentada na página~\pageref{tab:janelas-medias},
+	para $p=0{,}0002$, a janela média experimental foi de
+	86,30 pacotes, enquanto para $p=0{,}02$ foi de apenas
+	8,50 pacotes.
 	
-	A reta ajustada ficou próxima da reta teórica de Mathis,
-	que possui coeficiente angular igual a $-0{,}5$ na escala
-	logarítmica. A maior diferença percentual em relação à
-	janela prevista foi de 5,13\%, para $p=0{,}001$.
+	Isso acontece porque, quanto maior a probabilidade de
+	perda, mais frequentemente o TCP Reno precisa reduzir
+	sua janela. Assim, a janela tem menos tempo para crescer
+	antes de uma nova redução.
 	
-	As janelas médias e o expoente estimado estão, portanto,
-	próximos das previsões teóricas para o TCP Reno nas
-	condições testadas.
+	A reta vermelha foi ajustada aos pontos experimentais
+	por regressão linear, enquanto a reta azul tracejada
+	representa a previsão teórica da lei de Mathis.
+	Comparamos seus coeficientes angulares e expoentes:
+	
+	\begin{center}
+		\renewcommand{\arraystretch}{1.2}
+		\begin{tabular}{l|c|c}
+			\hline
+			Medida & Reta de Mathis & Reta ajustada \\
+			\hline
+			Coeficiente angular & $-0{,}5$ & $-0{,}5036$ \\
+			Expoente & $2$ & $1{,}9857$ \\
+			\hline
+		\end{tabular}
+	\end{center}
+	
+	No gráfico, os pontos pretos, que representam os resultados
+	experimentais, ficaram próximos da reta azul
+	tracejada, que representa a previsão teórica de Mathis. Conforme a tabela de janelas médias experimentais da
+	página~\pageref{tab:janelas-medias}, a maior diferença
+	percentual ocorreu para $p=0{,}001$, quando a janela
+	média experimental foi de 40,56 pacotes, enquanto
+	a janela média prevista pela lei de Mathis foi de
+	38,58 pacotes, uma diferença de 5,13\%.
+	
+	Mesmo com essas diferenças, o coeficiente angular da
+	reta experimental ($-0{,}5036$) ficou muito próximo
+	do previsto pela lei de Mathis ($-0{,}5$), indicando que a janela média experimental
+	diminui de maneira semelhante à prevista pela lei de Mathis. 
+	
+	Esses resultados mostram que tanto os valores das
+	janelas médias quanto a forma como elas diminuem
+	com o aumento da probabilidade $p$ de perda estão
+	de acordo com a previsão da lei de Mathis.
 	
 	\subsection*{Questão 5.2 -- Eventos de perda e duração do experimento}
 	
@@ -1596,7 +2021,7 @@
 	função \texttt{detect\_backoffs} para detectar as reduções
 	das janelas, descartando os primeiros 20 segundos.
 	
-	Como uma mesma recuperação pode apresentar várias
+	Como uma mesma diminuição multiplicativa pode apresentar várias
 	reduções da janela, agrupamos as reduções próximas
 	no tempo, utilizando uma tolerância de 100 ms.
 	
@@ -1615,26 +2040,60 @@
 			0,02   & 233 & 248 & 234 & 715 \\
 			\hline
 		\end{tabular}
+		\label{tab:eventos-perda}
 	\end{center}
 	
 	\subsubsection*{Duração do experimento e precisão de $\hat{\alpha}$}
 	
 	Apesar de todas as rodadas terem duração de 200 segundos,
 	observamos menos eventos de perda para os menores valores
-	de $p$.
+	de $p$. Conforme a tabela anterior, para $p=0{,}0002$,
+	estimamos 98 eventos nas três repetições, enquanto
+	para $p=0{,}02$ estimamos 715 eventos.
+	
+	Para visualizar essa diferença, geramos no Notebook
+	\texttt{questao\_5\_2.ipynb} os gráficos da janela de
+	congestionamento da primeira repetição para esses dois
+	valores de $p$, no mesmo intervalo de 20 a 50 segundos.
+	
+	\begin{center}
+		\includegraphics[width=\textwidth]
+		{../ig_starter/dados/p5/p5-dentes-serra.png}
+		
+		{\small Comparação dos dentes de serra para $p=0{,}0002$
+			e $p=0{,}02$, na primeira repetição de cada experimento.}
+	\end{center}
+	
+	No gráfico superior, com $p=0{,}0002$, a janela tem
+	mais tempo para crescer entre as perdas, formando
+	menos dentes de serra. No gráfico inferior, com
+	$p=0{,}02$, as reduções são mais frequentes e aparecem
+	mais dentes de serra no mesmo intervalo de tempo.
+	
+	Considerando todo o período analisado da primeira
+	repetição, estimamos 31 eventos de perda para o menor
+	valor de $p$ e 233 para o maior, conforme a tabela
+	de quantidade de eventos de perda apresentada
+	na página~\pageref{tab:eventos-perda}.
 	
 	Quando a probabilidade de perda é pequena, observamos
-	menos dentes de serra durante o experimento. Nesse caso,
-	aumentar a duração é especialmente importante para obter
-	uma janela média mais representativa.
+	poucos dentes de serra. Nesse caso, um pico muito alto
+	pode elevar bastante a janela média, fazendo com que
+	ela não represente bem o comportamento a longo prazo.
+	Por isso, é importante aumentar a duração do experimento
+	para observar mais ciclos e obter uma média mais
+	representativa.
 	
-	Experimentos mais longos poderiam melhorar a precisão
-	de $\hat{\alpha}$ e reduzir a largura do intervalo
-	de confiança, mas aumentariam o tempo necessário para
-	realizar os experimentos.
+	Como o cálculo de $\hat{\alpha}$ depende das janelas
+	médias, quanto mais precisas forem essas médias,
+	mais precisa tende a ser a estimativa de $\hat{\alpha}$.
+	Entretanto, para isso, precisamos de mais tempo
+	de experimento.
 	
-	Mesmo com rodadas de 200 segundos, obtivemos
-	$\hat{\alpha}=1{,}9857$, próximo do valor teórico de 2.
+	Mesmo com rodadas de apenas 200 segundos, das quais
+	analisamos os dados após os primeiros 20 segundos,
+	obtivemos $\hat{\alpha}=1{,}9857$, próximo do valor
+	teórico de 2.
 	
 	\subsubsection*{Comparação com o simulador}
 	
@@ -1659,8 +2118,7 @@
 	
 	Portanto, seriam necessárias aproximadamente 5 horas
 	e 33 minutos por valor de $p$ para atingir a quantidade
-	de RTTs utilizada pelo simulador, considerando o
-	RTT de propagação como referência.
+	de RTTs utilizada pelo simulador.
 	
 	\newpage
 	
@@ -1673,9 +2131,8 @@
 	
 	\subsection*{Uso de inteligência artificial}
 	
-	Utilizamos ferramenta de IA para auxiliar
-	na elaboração dos códigos, na análise dos resultados
-	e na escrita do relatório.
+	Utilizamos ferramenta de IA para ajudar a fazer os códigos, a análise dos resultados
+	e a escrita do relatório.
 	
 	\subsection*{Material de referência}
 	
